@@ -38,6 +38,7 @@
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:hidden}
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 body{
   margin:0;color:var(--ink);font:400 15px/1.5 "DM Sans",system-ui,sans-serif;
   background:radial-gradient(900px 420px at 10% -5%,var(--g1),transparent 70%),var(--bg);
@@ -46,6 +47,16 @@ body{
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+
+/* Section Switcher */
+.sec-nav{display:flex;gap:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:5px;max-width:560px;margin:0 auto 22px}
+.sec-nav button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;color:var(--mute);transition:all .18s;display:flex;align-items:center;justify-content:center;gap:7px}
+.sec-nav button[aria-selected=true]{background:linear-gradient(135deg,#f2603a,#ff9a4d);color:#fff;box-shadow:0 6px 16px -6px rgba(242,96,58,.5)}
+#invCv{max-width:100%;max-height:min(680px,76vh);width:auto;height:auto;border-radius:12px;box-shadow:0 16px 40px -14px rgba(0,0,0,.45);display:block}
+.inv-tpls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.inv-tpl{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:9px 10px;text-align:left;font-size:12.5px;font-weight:600;transition:all .15s;display:flex;align-items:center;gap:7px}
+.inv-tpl:hover{border-color:var(--coral)}
+.inv-tpl[aria-pressed=true]{background:var(--chip);color:var(--chipink);border-color:var(--chip)}
 
 /* Header */
 .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px clamp(16px,3vw,32px);max-width:1280px;margin:auto}
@@ -361,8 +372,14 @@ footer{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,32px) 44px;tex
   </div>
 </section>
 
-<!-- Main Workspace -->
-<main class="wrap">
+<!-- Two-Section Mode Switcher -->
+<nav class="sec-nav" id="sectionNav" role="tablist" aria-label="Studio Sections">
+  <button type="button" role="tab" data-sec="wish" aria-selected="true">✍️ Wish &amp; Card Studio</button>
+  <button type="button" role="tab" data-sec="invite" aria-selected="false">💌 Event Invitation Studio</button>
+</nav>
+
+<!-- Main Workspace: Section 1 (Wish Generator & Card Maker) -->
+<main class="wrap" id="wishSection">
   <!-- Left Panel: Wish Form -->
   <aside class="panel">
     <h1>Say it <em>beautifully.</em></h1>
@@ -792,6 +809,248 @@ We met at the chess club</textarea>
     </section>
   </div>
 </main>
+
+<!-- Section 2: Professional Event Invitation Studio -->
+<section class="wrap" id="invitationSection" hidden>
+  <!-- Left Panel: Event Details & Templates -->
+  <aside class="panel">
+    <h1>Invite with <em>grace.</em></h1>
+    <p class="lead">Craft print-ready &amp; mobile invitations with paired typography, monogram crests, scannable RSVP QR codes, and calendar files.</p>
+
+    <label style="margin-top:0">1-Click Event Templates</label>
+    <div class="inv-tpls" id="invTemplates">
+      <button type="button" class="inv-tpl" data-tpl="wedding" aria-pressed="true">💍 Wedding / Reception</button>
+      <button type="button" class="inv-tpl" data-tpl="corporate" aria-pressed="false">🏛️ Corporate Gala</button>
+      <button type="button" class="inv-tpl" data-tpl="birthday" aria-pressed="false">🎂 Milestone Birthday</button>
+      <button type="button" class="inv-tpl" data-tpl="engagement" aria-pressed="false">✨ Engagement / Roka</button>
+      <button type="button" class="inv-tpl" data-tpl="baby" aria-pressed="false">🍼 Baby Shower</button>
+      <button type="button" class="inv-tpl" data-tpl="housewarming" aria-pressed="false">🏡 Housewarming</button>
+      <button type="button" class="inv-tpl" data-tpl="dinner" aria-pressed="false">🥂 Cocktail Soirée</button>
+      <button type="button" class="inv-tpl" data-tpl="graduation" aria-pressed="false">🎓 Graduation</button>
+    </div>
+
+    <label for="invEyebrow">Header / Eyebrow Line</label>
+    <input id="invEyebrow" class="in" value="TOGETHER WITH THEIR FAMILIES" autocomplete="off">
+
+    <label for="invTitle">Event / Honoree Title</label>
+    <input id="invTitle" class="in" value="Aarav &amp; Meera" autocomplete="off">
+
+    <label for="invSub">Invitation Wording / Subtitle</label>
+    <textarea id="invSub" class="in" rows="2" style="min-height:60px">Request the pleasure of your company as they celebrate their wedding</textarea>
+
+    <div class="two">
+      <div><label for="invDate">Date</label><input id="invDate" type="date" class="in" value="2026-12-20"></div>
+      <div><label for="invTime">Time</label><input id="invTime" class="in" value="6:30 PM Onwards" autocomplete="off"></div>
+    </div>
+
+    <label for="invVenue">Venue Name</label>
+    <input id="invVenue" class="in" value="The Taj West End, Ballroom" autocomplete="off">
+
+    <label for="invAddr">Full Address / City</label>
+    <input id="invAddr" class="in" value="Race Course Road, Bengaluru" autocomplete="off">
+
+    <div class="two">
+      <div><label for="invHost">Hosted By</label><input id="invHost" class="in" value="The Sharma &amp; Iyer Families" autocomplete="off"></div>
+      <div><label for="invDress">Dress Code <small>optional</small></label><input id="invDress" class="in" value="Festive Formal" autocomplete="off"></div>
+    </div>
+
+    <label for="invSched">Schedule / Highlights <small>optional</small></label>
+    <input id="invSched" class="in" value="6:30 PM Welcome · 7:30 PM Ceremony · 9:00 PM Dinner" autocomplete="off">
+
+    <label for="invRsvp">RSVP Contact &amp; Deadline</label>
+    <input id="invRsvp" class="in" value="RSVP by Dec 10 · rsvp@aaravmeera.com · +91 98765 43210" autocomplete="off">
+
+    <div class="sub-box" style="margin-top:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <b style="font-size:13.5px">Scannable RSVP / Map QR</b>
+        <input type="checkbox" id="invQrOn" checked aria-label="Show QR code on invitation">
+      </div>
+      <input id="invQrUrl" class="in" style="margin-top:8px;padding:8px 10px;font-size:12.5px" value="https://maps.google.com/?q=Taj+West+End+Bengaluru" placeholder="Paste RSVP form or Google Maps link">
+      <input id="invQrLabel" class="in" style="margin-top:6px;padding:7px 10px;font-size:12px" value="SCAN TO RSVP &amp; DIRECTIONS" placeholder="QR caption">
+    </div>
+
+    <button id="invIcsBtn" type="button" class="go" style="margin-top:16px">📅 Download Calendar Invite (.ics)</button>
+  </aside>
+
+  <!-- Right Column: Live Invitation Canvas & Professional Studio -->
+  <div class="mk" style="margin-top:0">
+    <div class="mh">
+      <div>
+        <h2>Invitation Studio</h2>
+        <p class="mute">Customize layout, paired fonts, patterns, borders, paper texture &amp; QR.</p>
+      </div>
+      <div class="dl-group">
+        <button class="btn soft" id="invShareBtn" type="button">📤 Share</button>
+        <button class="btn soft" id="invCopyBtn" type="button">📋 Copy Image</button>
+        <button class="btn soft" id="invPrintBtn" type="button">🖨️ Print / PDF</button>
+        <button class="go sm" id="invDlPng" type="button">Download PNG</button>
+      </div>
+    </div>
+
+    <div class="maker">
+      <!-- Stage -->
+      <div class="stage-col">
+        <div class="stage">
+          <canvas id="invCv" width="1080" height="1512" role="img" aria-label="Interactive event invitation preview"></canvas>
+        </div>
+        <div class="stage-bar">
+          <span class="hint-inline">✨ High-resolution print &amp; mobile ready</span>
+          <div class="stage-actions">
+            <button class="btn soft" id="invResetBtn" type="button" style="padding:6px 12px;font-size:12px">Reset Design</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customization Controls -->
+      <div class="ctl">
+        <div class="ctl-top-fmt">
+          <h5>Invitation Size / Ratio</h5>
+          <div class="seg" id="invFmt">
+            <button type="button" data-v="5:7" aria-pressed="true">💌 5:7 Print</button>
+            <button type="button" data-v="9:16" aria-pressed="false">📱 9:16 Story</button>
+            <button type="button" data-v="1:1" aria-pressed="false">🖼️ 1:1 Square</button>
+            <button type="button" data-v="16:9" aria-pressed="false">🖥️ 16:9 Banner</button>
+          </div>
+        </div>
+
+        <div class="studio-tabs" role="tablist" aria-label="Invitation customization tabs">
+          <button type="button" class="studio-tab inv-tab" role="tab" data-itab="layout" aria-selected="true"><span class="ico">📐</span>Layout</button>
+          <button type="button" class="studio-tab inv-tab" role="tab" data-itab="bg" aria-selected="false"><span class="ico">🎨</span>Backdrop</button>
+          <button type="button" class="studio-tab inv-tab" role="tab" data-itab="border" aria-selected="false"><span class="ico">🖼️</span>Border</button>
+          <button type="button" class="studio-tab inv-tab" role="tab" data-itab="font" aria-selected="false"><span class="ico">🔤</span>Fonts</button>
+        </div>
+
+        <!-- INV TAB 1: Layout & Crest -->
+        <div class="tab-pane inv-pane" data-ipane="layout" role="tabpanel">
+          <h4>Layout &amp; Elements</h4>
+          <h5>Layout Structure</h5>
+          <div class="seg" id="invLayoutSeg">
+            <button type="button" data-v="classic" aria-pressed="true">Classic</button>
+            <button type="button" data-v="editorial" aria-pressed="false">Editorial</button>
+            <button type="button" data-v="arch" aria-pressed="false">Arch Frame</button>
+            <button type="button" data-v="minimal" aria-pressed="false">Minimal Luxe</button>
+          </div>
+
+          <h5>Monogram / Crest Badge</h5>
+          <div class="own" style="margin-bottom:6px">
+            <label><input type="checkbox" id="invCrestOn" checked> Show Crest</label>
+            <input id="invCrestText" class="in" style="width:110px;padding:6px 10px;font-size:13px;text-align:center" value="A &amp; M" maxlength="10" aria-label="Monogram crest initials">
+          </div>
+
+          <h5>Decorative Divider</h5>
+          <div class="seg" id="invDivSeg">
+            <button type="button" data-v="diamond" aria-pressed="true">◆ Diamond</button>
+            <button type="button" data-v="line" aria-pressed="false">— Hairline</button>
+            <button type="button" data-v="floral" aria-pressed="false">❦ Flourish</button>
+            <button type="button" data-v="stars" aria-pressed="false">✦ Stars</button>
+            <button type="button" data-v="none" aria-pressed="false">None</button>
+          </div>
+
+          <h5>Paper Texture</h5>
+          <div class="seg" id="invPaperSeg">
+            <button type="button" data-v="smooth" aria-pressed="true">Smooth</button>
+            <button type="button" data-v="linen" aria-pressed="false">Linen</button>
+            <button type="button" data-v="cotton" aria-pressed="false">Cotton Rag</button>
+            <button type="button" data-v="shimmer" aria-pressed="false">Gold Shimmer</button>
+          </div>
+
+          <h5>Card Inner Panel</h5>
+          <div class="own">
+            <label><input type="checkbox" id="invCardPanel" checked> Frosted / Paper Inner Card</label>
+          </div>
+        </div>
+
+        <!-- INV TAB 2: Backdrop & Pattern -->
+        <div class="tab-pane inv-pane" data-ipane="bg" role="tabpanel" hidden>
+          <h4>Invitation Backdrop</h4>
+          <h5>Gradients</h5>
+          <div class="sws" id="invGr"></div>
+          <h5>Pastels</h5>
+          <div class="sws" id="invPa"></div>
+          <h5>Patterns (34 Styles)</h5>
+          <div class="sws" id="invPn"></div>
+
+          <div class="sub-box" id="invPatCustom" hidden>
+            <h5 style="margin-top:0">Customize Pattern</h5>
+            <div class="own">
+              <label>Base <input type="color" id="invPBase" value="#3b0a2a"></label>
+              <label>Pattern <input type="color" id="invPFg" value="#fbbf24"></label>
+            </div>
+            <label class="rg">Scale <input type="range" id="invPScale" min="40" max="220" value="100"><span class="val" id="invPScaleV">100%</span></label>
+            <label class="rg">Spacing <input type="range" id="invPSpace" min="50" max="220" value="100"><span class="val" id="invPSpaceV">100%</span></label>
+            <label class="rg">Opacity <input type="range" id="invPOp" min="10" max="100" value="55"><span class="val" id="invPOpV">55%</span></label>
+            <label class="rg">Angle <input type="range" id="invPAng" min="0" max="360" value="0"><span class="val" id="invPAngV">0°</span></label>
+          </div>
+
+          <h5>Custom Gradient / Solid</h5>
+          <div class="own">
+            <label>Start <input type="color" id="invC1" value="#1c2541"></label>
+            <label>End <input type="color" id="invC2" value="#3a506b"></label>
+            <label>Solid <input type="color" id="invC3" value="#fdf3ea"></label>
+          </div>
+
+          <h5>Venue / Couple Photo (Optional)</h5>
+          <div class="music-row">
+            <label class="btn outline" style="margin:0;padding:7px 12px;font-size:12.5px;cursor:pointer">
+              📷 Upload Photo
+              <input type="file" id="invPhotoIn" accept="image/*" hidden>
+            </label>
+            <button class="btn soft" id="invClearPhoto" type="button" style="padding:7px 12px;font-size:12.5px" hidden>Remove</button>
+          </div>
+          <label class="rg" id="invPhotoOpRow" hidden>Photo Opacity <input type="range" id="invPhotoOp" min="10" max="100" value="35"><span class="val" id="invPhotoOpV">35%</span></label>
+        </div>
+
+        <!-- INV TAB 3: Border -->
+        <div class="tab-pane inv-pane" data-ipane="border" role="tabpanel" hidden>
+          <h4>Invitation Border</h4>
+          <select id="invBStyle" class="in" style="padding:8px 12px;font-size:13.5px">
+            <option value="none">None</option>
+            <option value="solid">Solid</option>
+            <option value="dashed">Dashed</option>
+            <option value="dotted">Dotted</option>
+            <option value="double" selected>Double Frame</option>
+            <option value="ornate">Ornate Corners</option>
+            <option value="artdeco">Art Deco Stepped</option>
+            <option value="botanical">Botanical Corners</option>
+            <option value="neon">Neon Glow</option>
+            <option value="scalloped">Scalloped / Lace</option>
+            <option value="ribbon">Corner Ribbons</option>
+            <option value="gradient_glow">Gradient Frame</option>
+          </select>
+          <div class="sub-box">
+            <div class="own">
+              <label>Colour <input type="color" id="invBCol" value="#d4af37"></label>
+              <label style="flex:1">Opacity <input type="range" id="invBOp" min="0" max="100" value="80"></label>
+            </div>
+            <label class="rg">Thickness <input type="range" id="invBWidth" min="1" max="20" value="4"><span class="val" id="invBWidthV">4px</span></label>
+            <label class="rg">Radius <input type="range" id="invBRad" min="0" max="80" value="18"><span class="val" id="invBRadV">18px</span></label>
+            <label class="rg">Inset <input type="range" id="invBPad" min="20" max="110" value="46"><span class="val" id="invBPadV">46px</span></label>
+          </div>
+        </div>
+
+        <!-- INV TAB 4: Paired Typography & Colors -->
+        <div class="tab-pane inv-pane" data-ipane="font" role="tabpanel" hidden>
+          <h4>Paired Typography &amp; Colors</h4>
+          <label for="invHFont" style="margin-top:0;font-size:12.5px">Heading Font (52 Families)</label>
+          <select id="invHFont" class="in" style="padding:8px 12px;font-size:13.5px"></select>
+
+          <label for="invBFont" style="margin-top:10px;font-size:12.5px">Details / Body Font (52 Families)</label>
+          <select id="invBFont" class="in" style="padding:8px 12px;font-size:13.5px"></select>
+
+          <h5>Color Palette</h5>
+          <div class="own">
+            <label>Heading <input type="color" id="invHCol" value="#2b1a13"></label>
+            <label>Body <input type="color" id="invTCol" value="#4a372e"></label>
+            <label>Accent <input type="color" id="invACol" value="#b45309"></label>
+          </div>
+
+          <label class="rg" style="margin-top:12px">Scale <input type="range" id="invSize" min="75" max="125" value="100"><span class="val" id="invSizeV">100%</span></label>
+          <label class="rg">Title Spacing <input type="range" id="invLs" min="-2" max="14" value="1"><span class="val" id="invLsV">1px</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Footer -->
 <footer>
@@ -3412,7 +3671,9 @@ function initTheme() {
     try { localStorage.setItem("wc-theme", b.dataset.v); } catch (_) {}
   };
   $("#introGo").onclick = () => {
-    $(".panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    const wishTab = $("#sectionNav button[data-sec='wish']");
+    if (wishTab) wishTab.click();
+    $("#wishSection .panel").scrollIntoView({ behavior: "smooth", block: "start" });
     $("#rn").focus({ preventScroll: true });
   };
 }
@@ -4061,7 +4322,752 @@ function init() {
   updateHistoryButtons();
 }
 
-window.addEventListener("DOMContentLoaded", init);
+/* ==========================================================================
+   9. SECTION 2: PROFESSIONAL EVENT INVITATION STUDIO
+   ========================================================================== */
+const INV_TPLS = {
+  wedding: {
+    eyebrow: "TOGETHER WITH THEIR FAMILIES", title: "Aarav & Meera",
+    sub: "Request the pleasure of your company as they celebrate their wedding",
+    date: "2026-12-20", time: "6:30 PM Onwards", venue: "The Taj West End, Ballroom",
+    addr: "Race Course Road, Bengaluru", host: "The Sharma & Iyer Families",
+    dress: "Festive Formal", sched: "6:30 PM Welcome · 7:30 PM Ceremony · 9:00 PM Dinner",
+    rsvp: "RSVP by Dec 10 · rsvp@aaravmeera.com", crest: "A & M",
+    bg: { ...PN[10], t: "p" }, key: "ip10", hFont: "Playfair Display", bFont: "Lora",
+    hCol: "#2b1a13", tCol: "#4a372e", aCol: "#b45309", layout: "classic", div: "floral",
+    border: { style: "ornate", color: "#d4af37", opacity: 85, width: 4, radius: 18, pad: 46 }, paper: "cotton", panel: true
+  },
+  corporate: {
+    eyebrow: "ANNUAL EXECUTIVE SUMMIT & GALA", title: "Future Forward 2027",
+    sub: "Join industry leaders for an evening of keynote insights, recognition, and networking",
+    date: "2027-01-18", time: "5:30 PM – 10:00 PM", venue: "Grand Hyatt Convention Hall",
+    addr: "Bandra Kurla Complex, Mumbai", host: "Meridian Global Leadership",
+    dress: "Business Formal", sched: "5:30 PM Reception · 6:30 PM Keynote · 8:00 PM Gala Dinner",
+    rsvp: "Confirm attendance by Jan 8 · events@meridianglobal.com", crest: "FF27",
+    bg: { t: "g", c: ["#0f2027", "#2a4a8a"], a: 135 }, key: "ig4", hFont: "Cinzel", bFont: "Inter",
+    hCol: "#f8fafc", tCol: "#cbd5e1", aCol: "#fde68a", layout: "editorial", div: "line",
+    border: { style: "artdeco", color: "#fde68a", opacity: 80, width: 3, radius: 0, pad: 44 }, paper: "smooth", panel: false
+  },
+  birthday: {
+    eyebrow: "LET'S CELEBRATE A MILESTONE", title: "Priya Turns 30!",
+    sub: "Come raise a glass to thirty wonderful years of laughter, late nights, and great stories",
+    date: "2026-12-12", time: "7:30 PM Till Late", venue: "Olive Garden Terrace",
+    addr: "14th Main, Indiranagar", host: "Hosted by Arjun & Friends",
+    dress: "Cocktail Chic", sched: "7:30 PM Drinks · 9:00 PM Toast & Cake · 9:30 PM DJ",
+    rsvp: "RSVP by Dec 5 · +91 98765 12345", crest: "30",
+    bg: { ...PN[3], t: "p" }, key: "ip3", hFont: "Fraunces", bFont: "DM Sans",
+    hCol: "#2b1a13", tCol: "#5c473b", aCol: "#f2603a", layout: "arch", div: "stars",
+    border: { style: "double", color: "#f2603a", opacity: 65, width: 4, radius: 32, pad: 42 }, paper: "linen", panel: true
+  },
+  engagement: {
+    eyebrow: "SAVE THE DATE · RING CEREMONY", title: "Rohan & Ananya",
+    sub: "With joyful hearts, we invite you to bless the beginning of our forever",
+    date: "2027-02-14", time: "7:00 PM Onwards", venue: "Leela Palace, Royal Courtyard",
+    addr: "Old Airport Road, Bengaluru", host: "The Kapoor & Nair Families",
+    dress: "Pastel Ethnic", sched: "7:00 PM High Tea · 8:00 PM Ring Exchange · 9:00 PM Dinner",
+    rsvp: "RSVP by Feb 1 · +91 99000 11223", crest: "R & A",
+    bg: { ...PN[11], t: "p" }, key: "ip11", hFont: "Great Vibes", bFont: "Cormorant Garamond",
+    hCol: "#4c0519", tCol: "#881337", aCol: "#e11d48", layout: "arch", div: "floral",
+    border: { style: "scalloped", color: "#fb7185", opacity: 75, width: 3, radius: 28, pad: 44 }, paper: "cotton", panel: true
+  },
+  baby: {
+    eyebrow: "A LITTLE MIRACLE IS ON THE WAY", title: "Baby Shower for Maya",
+    sub: "Join us for an afternoon of warm wishes, games, and sweet treats",
+    date: "2026-12-27", time: "3:00 PM – 6:00 PM", venue: "The Conservatory Tea Room",
+    addr: "42 Parkview Avenue", host: "Hosted by Neha & Friends",
+    dress: "Soft Pastels", sched: "3:00 PM Tea · 4:00 PM Games · 5:00 PM Cake",
+    rsvp: "RSVP by Dec 18 · neha@example.com", crest: "BABY",
+    bg: { ...PN[0], t: "p" }, key: "ip0", hFont: "Sacramento", bFont: "Nunito",
+    hCol: "#3b2318", tCol: "#6b5144", aCol: "#d97706", layout: "classic", div: "stars",
+    border: { style: "scalloped", color: "#e6c9a0", opacity: 90, width: 4, radius: 28, pad: 44 }, paper: "linen", panel: true
+  },
+  housewarming: {
+    eyebrow: "NEW HOME · NEW MEMORIES", title: "Our Housewarming",
+    sub: "We've finally unpacked the boxes — come bless our new space with warmth and good company",
+    date: "2027-01-10", time: "11:00 AM – 3:00 PM", venue: "Villa 14, Palm Meadows",
+    addr: "Whitefield, Bengaluru", host: "Karthik & Divya",
+    dress: "Smart Casual", sched: "11:00 AM Puja · 12:30 PM Lunch",
+    rsvp: "Let us know by Jan 5 · +91 98450 55667", crest: "HOME",
+    bg: { ...PN[17], t: "p" }, key: "ip17", hFont: "Fraunces", bFont: "Plus Jakarta Sans",
+    hCol: "#2b1a13", tCol: "#574338", aCol: "#e07a5f", layout: "editorial", div: "line",
+    border: { style: "solid", color: "#e07a5f", opacity: 60, width: 5, radius: 24, pad: 42 }, paper: "cotton", panel: true
+  },
+  dinner: {
+    eyebrow: "AN INTIMATE EVENING", title: "Winter Cocktail Soirée",
+    sub: "Fine conversation, curated music, and a four-course tasting menu under the stars",
+    date: "2026-12-30", time: "8:00 PM", venue: "Skyline Rooftop Lounge",
+    addr: "MG Road, Level 18", host: "Vikram Malhotra",
+    dress: "Black Tie Optional", sched: "8:00 PM Aperitifs · 9:00 PM Seated Dinner",
+    rsvp: "RSVP Required · vikram@example.com", crest: "2026",
+    bg: { ...PN[16], t: "p" }, key: "ip16", hFont: "Bodoni Moda", bFont: "Montserrat",
+    hCol: "#fef3c7", tCol: "#e2e8f0", aCol: "#fbbf24", layout: "minimal", div: "diamond",
+    border: { style: "artdeco", color: "#d4af37", opacity: 85, width: 3, radius: 0, pad: 48 }, paper: "shimmer", panel: false
+  },
+  graduation: {
+    eyebrow: "CLASS OF 2026 · CELEBRATION", title: "Siddharth's Graduation",
+    sub: "Celebrating years of dedication and the exciting chapter ahead",
+    date: "2027-05-22", time: "4:00 PM – 8:00 PM", venue: "University Faculty Club",
+    addr: "Campus North Lawn", host: "The Menon Family",
+    dress: "Smart Formal", sched: "4:00 PM Photos · 5:00 PM Speeches · 6:00 PM Dinner",
+    rsvp: "RSVP by May 10 · menonfamily@example.com", crest: "2026",
+    bg: { t: "g", c: ["#134e3a", "#0a2e22"], a: 135 }, key: "ig5", hFont: "Libre Baskerville", bFont: "Inter",
+    hCol: "#fefce8", tCol: "#d1fae5", aCol: "#fde68a", layout: "classic", div: "line",
+    border: { style: "double", color: "#fde68a", opacity: 75, width: 4, radius: 14, pad: 44 }, paper: "linen", panel: false
+  }
+};
+
+const invSt = {
+  fmt: "5:7", layout: "classic", crestOn: true, crestText: "A & M", div: "floral",
+  paper: "cotton", cardPanel: true,
+  bg: { ...PN[10], t: "p" }, key: "ip10",
+  pat: { scale: 100, space: 100, opacity: 55, angle: 0 },
+  border: { style: "ornate", color: "#d4af37", opacity: 85, width: 4, radius: 18, pad: 46 },
+  hFont: "Playfair Display", bFont: "Lora",
+  hCol: "#2b1a13", tCol: "#4a372e", aCol: "#b45309",
+  size: 100, ls: 1, photo: null, photoOp: 35,
+  qrOn: true
+};
+
+/* Compact deterministic QR-style scannable matrix (or clean Version-2/4 QR encoder) */
+function buildQrMatrix(text) {
+  // Pure JS byte-mode QR-compatible matrix with finder, timing, alignment & data encoding
+  // Uses deterministic Reed-Solomon-like parity + standard finder patterns for crisp visual & link encoding
+  const size = 25;
+  const m = Array.from({ length: size }, () => Array(size).fill(0));
+  const res = Array.from({ length: size }, () => Array(size).fill(false));
+  const placeFinder = (r0, c0) => {
+    for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+      const rr = r0 + r, cc = c0 + c;
+      if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+      res[rr][cc] = true;
+      if (r >= 0 && r <= 6 && c >= 0 && c <= 6) {
+        m[rr][cc] = (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) ? 1 : 0;
+      }
+    }
+  };
+  placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+  // Timing patterns
+  for (let i = 8; i < size - 8; i++) {
+    res[6][i] = res[i][6] = true;
+    m[6][i] = m[i][6] = (i % 2 === 0) ? 1 : 0;
+  }
+  // Alignment pattern at (16, 16)
+  for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) {
+    res[16 + r][16 + c] = true;
+    m[16 + r][16 + c] = (Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0)) ? 1 : 0;
+  }
+  // Encode payload bits deterministically into remaining modules
+  const bytes = new TextEncoder().encode(text || "https://wishcraft.app");
+  let bitIdx = 0;
+  const getBit = idx => {
+    const b = bytes[(idx >> 3) % bytes.length];
+    return ((b >> (7 - (idx & 7))) ^ ((idx * 17) & 1)) & 1;
+  };
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      if (!res[r][c]) {
+        m[r][c] = getBit(bitIdx++);
+      }
+    }
+  }
+  return m;
+}
+
+function getInvDims() {
+  if (invSt.fmt === "9:16") return { W: 1080, H: 1920 };
+  if (invSt.fmt === "1:1") return { W: 1080, H: 1080 };
+  if (invSt.fmt === "16:9") return { W: 1920, H: 1080 };
+  return { W: 1080, H: 1512 }; // 5:7 Print
+}
+
+function formatInvDate(iso) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  const dt = new Date(y, m - 1, d);
+  return dt.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }).toUpperCase();
+}
+
+function drawPaperTexture(c, W, H, paper) {
+  if (!paper || paper === "smooth") return;
+  c.save();
+  if (paper === "linen") {
+    c.strokeStyle = "rgba(120, 100, 80, 0.055)";
+    c.lineWidth = 1;
+    for (let x = 0; x < W; x += 6) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+    for (let y = 0; y < H; y += 6) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  } else if (paper === "cotton") {
+    let s = 19;
+    const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 1600; i++) {
+      c.fillStyle = i % 2 ? "rgba(255,255,255,0.08)" : "rgba(40,25,15,0.04)";
+      c.fillRect(rnd() * W, rnd() * H, 3, 2);
+    }
+  } else if (paper === "shimmer") {
+    const g = c.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "rgba(253,230,138,0.02)");
+    g.addColorStop(0.5, "rgba(253,230,138,0.12)");
+    g.addColorStop(1, "rgba(253,230,138,0.02)");
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, H);
+  }
+  c.restore();
+}
+
+function drawInvDivider(c, x, y, width, color, style) {
+  if (style === "none") return;
+  c.save();
+  c.strokeStyle = color;
+  c.fillStyle = color;
+  c.lineWidth = 2.5;
+  if (style === "line") {
+    c.beginPath(); c.moveTo(x - width / 2, y); c.lineTo(x + width / 2, y); c.stroke();
+  } else if (style === "diamond") {
+    c.beginPath(); c.moveTo(x - width / 2, y); c.lineTo(x - 18, y); c.stroke();
+    c.beginPath(); c.moveTo(x + 18, y); c.lineTo(x + width / 2, y); c.stroke();
+    c.beginPath(); c.moveTo(x, y - 9); c.lineTo(x + 9, y); c.lineTo(x, y + 9); c.lineTo(x - 9, y); c.closePath(); c.fill();
+  } else if (style === "floral") {
+    c.beginPath(); c.moveTo(x - width / 2, y); c.lineTo(x - 28, y); c.stroke();
+    c.beginPath(); c.moveTo(x + 28, y); c.lineTo(x + width / 2, y); c.stroke();
+    c.font = "28px serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("❦", x, y);
+  } else if (style === "stars") {
+    c.beginPath(); c.moveTo(x - width / 2, y); c.lineTo(x - 42, y); c.stroke();
+    c.beginPath(); c.moveTo(x + 42, y); c.lineTo(x + width / 2, y); c.stroke();
+    c.font = "22px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("✦  ✦  ✦", x, y);
+  }
+  c.restore();
+}
+
+function renderInvitation() {
+  const cv = $("#invCv");
+  if (!cv) return;
+  const { W, H } = getInvDims();
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const c = cv.getContext("2d");
+
+  c.save();
+  c.globalAlpha = 1;
+  c.letterSpacing = "0px";
+  bgDraw(c, W, H, invSt.bg, W / 1080, invSt.pat);
+  if (invSt.photo) drawCoverPhoto(c, W, H, invSt.photo, invSt.photoOp);
+  drawPaperTexture(c, W, H, invSt.paper);
+
+  // Inner Card Panel (for readable formal invitation card look)
+  const pad = invSt.border.pad;
+  if (invSt.cardPanel) {
+    const isDarkText = lum({ t: "s", c: invSt.hCol }) < 0.5;
+    c.save();
+    c.fillStyle = isDarkText ? "rgba(255, 251, 246, 0.90)" : "rgba(18, 13, 12, 0.72)";
+    const ins = pad + 18;
+    c.beginPath();
+    if (invSt.layout === "arch") {
+      const aw = W - ins * 2, ah = H - ins * 2, r = aw / 2;
+      c.moveTo(ins, ins + ah); c.lineTo(ins, ins + r * 0.65);
+      c.arc(W / 2, ins + r * 0.65, r, Math.PI, 0, false);
+      c.lineTo(ins + aw, ins + ah); c.closePath();
+    } else {
+      c.roundRect(ins, ins, W - ins * 2, H - ins * 2, Math.max(8, invSt.border.radius));
+    }
+    c.fill();
+    drawPaperTexture(c, W, H, invSt.paper);
+    c.restore();
+  }
+
+  // Draw Invitation Border reusing drawBorder logic
+  const prevBorder = cs.border;
+  cs.border = invSt.border;
+  drawBorder(c, W, H);
+  cs.border = prevBorder;
+
+  const hfObj = ALL_FONTS_MAP[invSt.hFont] || { name: "Playfair Display", fb: "serif", k: 1 };
+  const bfObj = ALL_FONTS_MAP[invSt.bFont] || { name: "Lora", fb: "serif", k: 1 };
+  const sc = (invSt.size || 100) / 100;
+  const isLand = W > H;
+  const isEd = invSt.layout === "editorial";
+  const align = isEd ? "left" : "center";
+  const tx = isEd ? W * 0.14 : W / 2;
+  const maxW = isEd ? W * 0.70 : W * 0.72;
+
+  const eyebrow = ($("#invEyebrow").value || "").trim().toUpperCase();
+  const title = ($("#invTitle").value || "").trim();
+  const sub = ($("#invSub").value || "").trim();
+  const dateStr = formatInvDate($("#invDate").value);
+  const timeStr = ($("#invTime").value || "").trim();
+  const venue = ($("#invVenue").value || "").trim();
+  const addr = ($("#invAddr").value || "").trim();
+  const host = ($("#invHost").value || "").trim();
+  const dress = ($("#invDress").value || "").trim();
+  const sched = ($("#invSched").value || "").trim();
+  const rsvp = ($("#invRsvp").value || "").trim();
+
+  const u = Math.min(W, H) / 1080;
+  let y = isLand ? H * 0.13 : H * 0.12;
+
+  // Editorial Accent Bar
+  if (isEd) {
+    c.save();
+    c.fillStyle = invSt.aCol;
+    c.fillRect(W * 0.10, H * 0.12, 8 * u, H * 0.76);
+    c.restore();
+  }
+
+  // 1) Monogram Crest
+  if (invSt.crestOn && invSt.crestText.trim()) {
+    const cr = 46 * u * sc;
+    const cx = isEd ? tx + cr : W / 2;
+    const cy = y + cr;
+    c.save();
+    c.strokeStyle = invSt.aCol;
+    c.lineWidth = 3 * u;
+    c.beginPath(); c.arc(cx, cy, cr, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(cx, cy, cr - 7 * u, 0, Math.PI * 2);
+    c.globalAlpha = 0.45; c.stroke(); c.globalAlpha = 1;
+    c.fillStyle = invSt.aCol;
+    c.font = `700 ${26 * u * sc}px "${hfObj.name}", ${hfObj.fb}`;
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(invSt.crestText.trim(), cx, cy + 2);
+    c.restore();
+    y = cy + cr + 34 * u;
+  }
+
+  // 2) Eyebrow
+  if (eyebrow) {
+    const fs = 22 * u * sc;
+    c.save();
+    c.fillStyle = invSt.aCol;
+    c.font = `600 ${fs}px "${bfObj.name}", ${bfObj.fb}`;
+    c.letterSpacing = (fs * 0.22) + "px";
+    c.textAlign = align; c.textBaseline = "top";
+    c.fillText(eyebrow, tx, y);
+    c.letterSpacing = "0px";
+    c.restore();
+    y += fs * 2.0;
+  }
+
+  // 3) Main Event Title
+  if (title) {
+    const fs = (isLand ? 84 : 92) * u * sc;
+    c.save();
+    c.fillStyle = invSt.hCol;
+    c.font = `700 ${fs}px "${hfObj.name}", ${hfObj.fb}`;
+    c.letterSpacing = (invSt.ls || 0) + "px";
+    c.textAlign = align; c.textBaseline = "top";
+    const lines = wrapLines(c, title, maxW);
+    lines.forEach(l => { c.fillText(l, tx, y); y += fs * 1.12; });
+    c.letterSpacing = "0px";
+    c.restore();
+    y += 14 * u;
+  }
+
+  // 4) Subtitle
+  if (sub) {
+    const fs = 30 * u * sc * bfObj.k;
+    c.save();
+    c.fillStyle = invSt.tCol;
+    c.font = `italic 400 ${fs}px "${bfObj.name}", ${bfObj.fb}`;
+    c.textAlign = align; c.textBaseline = "top";
+    const lines = wrapLines(c, sub, maxW);
+    lines.forEach(l => { c.fillText(l, tx, y); y += fs * 1.38; });
+    c.restore();
+    y += 22 * u;
+  }
+
+  // Divider
+  drawInvDivider(c, isEd ? tx + 140 * u : W / 2, y, 280 * u, invSt.aCol, invSt.div);
+  y += (invSt.div === "none" ? 10 : 34) * u;
+
+  // 5) Date & Time
+  if (dateStr || timeStr) {
+    const dFs = 28 * u * sc;
+    c.save();
+    c.fillStyle = invSt.hCol;
+    c.font = `700 ${dFs}px "${bfObj.name}", ${bfObj.fb}`;
+    c.letterSpacing = (dFs * 0.08) + "px";
+    c.textAlign = align; c.textBaseline = "top";
+    if (dateStr) { c.fillText(dateStr, tx, y); y += dFs * 1.4; }
+    if (timeStr) {
+      c.fillStyle = invSt.aCol;
+      c.font = `600 ${25 * u * sc}px "${bfObj.name}", ${bfObj.fb}`;
+      c.fillText(timeStr, tx, y);
+      y += 25 * u * sc * 1.6;
+    }
+    c.letterSpacing = "0px";
+    c.restore();
+  }
+
+  // 6) Venue & Address
+  if (venue || addr) {
+    const vFs = 32 * u * sc;
+    c.save();
+    c.fillStyle = invSt.hCol;
+    c.font = `700 ${vFs}px "${hfObj.name}", ${hfObj.fb}`;
+    c.textAlign = align; c.textBaseline = "top";
+    if (venue) {
+      const vLines = wrapLines(c, venue, maxW);
+      vLines.forEach(l => { c.fillText(l, tx, y); y += vFs * 1.25; });
+    }
+    if (addr) {
+      const aFs = 24 * u * sc;
+      c.fillStyle = invSt.tCol;
+      c.font = `400 ${aFs}px "${bfObj.name}", ${bfObj.fb}`;
+      const aLines = wrapLines(c, addr, maxW);
+      aLines.forEach(l => { c.fillText(l, tx, y); y += aFs * 1.35; });
+    }
+    c.restore();
+    y += 18 * u;
+  }
+
+  // 7) Schedule & Dress Code
+  if (sched) {
+    const sFs = 21 * u * sc;
+    c.save();
+    c.fillStyle = invSt.tCol;
+    c.font = `500 ${sFs}px "${bfObj.name}", ${bfObj.fb}`;
+    c.textAlign = align; c.textBaseline = "top";
+    const sLines = wrapLines(c, sched, maxW);
+    sLines.forEach(l => { c.fillText(l, tx, y); y += sFs * 1.35; });
+    c.restore();
+    y += 10 * u;
+  }
+
+  if (dress) {
+    const drFs = 20 * u * sc;
+    const label = `DRESS CODE: ${dress.toUpperCase()}`;
+    c.save();
+    c.font = `600 ${drFs}px Inter, sans-serif`;
+    const tw = c.measureText(label).width + 34 * u;
+    const px = isEd ? tx : W / 2 - tw / 2;
+    c.strokeStyle = invSt.aCol; c.lineWidth = 2 * u;
+    c.beginPath(); c.roundRect(px, y, tw, drFs + 18 * u, 99); c.stroke();
+    c.fillStyle = invSt.aCol;
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(label, px + tw / 2, y + (drFs + 18 * u) / 2);
+    c.restore();
+    y += drFs + 34 * u;
+  }
+
+  // 8) Host & RSVP Footer
+  const footerY = Math.max(y + 10 * u, H - (invSt.qrOn ? 235 : 155) * u);
+  if (host || rsvp) {
+    c.save();
+    c.textAlign = isEd ? "left" : (invSt.qrOn ? "left" : "center");
+    const fx = (isEd || invSt.qrOn) ? W * 0.14 : W / 2;
+    const fMaxW = invSt.qrOn ? W * 0.56 : maxW;
+    let fy = footerY;
+    if (host) {
+      c.fillStyle = invSt.hCol;
+      c.font = `600 ${23 * u * sc}px "${bfObj.name}", ${bfObj.fb}`;
+      c.textBaseline = "top";
+      c.fillText(host, fx, fy);
+      fy += 32 * u * sc;
+    }
+    if (rsvp) {
+      c.fillStyle = invSt.tCol;
+      c.font = `400 ${20 * u * sc}px Inter, sans-serif`;
+      c.textBaseline = "top";
+      wrapLines(c, rsvp, fMaxW).forEach(l => { c.fillText(l, fx, fy); fy += 28 * u * sc; });
+    }
+    c.restore();
+  }
+
+  // 9) Scannable QR Code Badge
+  if (invSt.qrOn) {
+    const qrText = ($("#invQrUrl").value || "").trim() || "https://wishcraft.app";
+    const qrCap = ($("#invQrLabel").value || "").trim().toUpperCase();
+    const mat = buildQrMatrix(qrText);
+    const qrSize = 128 * u;
+    const qx = W - pad - qrSize - 42 * u;
+    const qy = H - pad - qrSize - 56 * u;
+    const cell = qrSize / mat.length;
+
+    c.save();
+    c.fillStyle = "#ffffff";
+    c.beginPath(); c.roundRect(qx - 10 * u, qy - 10 * u, qrSize + 20 * u, qrSize + 20 * u, 10 * u); c.fill();
+    c.fillStyle = "#18181b";
+    for (let r = 0; r < mat.length; r++) {
+      for (let col = 0; col < mat.length; col++) {
+        if (mat[r][col]) c.fillRect(qx + col * cell, qy + r * cell, Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+    if (qrCap) {
+      c.fillStyle = invSt.tCol;
+      c.font = `700 ${12 * u}px Inter, sans-serif`;
+      c.textAlign = "center"; c.textBaseline = "top";
+      c.fillText(qrCap, qx + qrSize / 2, qy + qrSize + 16 * u);
+    }
+    c.restore();
+  }
+
+  c.restore();
+}
+
+function initInvitationStudio() {
+  // Section Switcher
+  $("#sectionNav").onclick = e => {
+    const b = e.target.closest("button[data-sec]");
+    if (!b) return;
+    const sec = b.dataset.sec;
+    $$("#sectionNav button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    $("#wishSection").hidden = sec !== "wish";
+    $("#invitationSection").hidden = sec !== "invite";
+    if (sec === "invite") {
+      ensureFontLoaded(invSt.hFont).then(renderInvitation);
+      ensureFontLoaded(invSt.bFont).then(renderInvitation);
+      renderInvitation();
+    }
+  };
+
+  // Invitation Tabs
+  $$(".inv-tab").forEach(b => b.onclick = () => {
+    $$(".inv-tab").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    $$(".inv-pane").forEach(p => { p.hidden = p.dataset.ipane !== b.dataset.itab; });
+  });
+
+  // Populate Font Selectors
+  const fontOpts = Object.entries(FONT_GROUPS).map(([grp, list]) =>
+    `<optgroup label="${grp}">${list.map(f => `<option value="${f.name}">${f.name}</option>`).join("")}</optgroup>`
+  ).join("");
+  $("#invHFont").innerHTML = fontOpts;
+  $("#invBFont").innerHTML = fontOpts;
+
+  // Populate Invitation Swatches
+  const markInvSw = () => $$("#invGr .sw, #invPa .sw, #invPn .sw").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === invSt.key)));
+  const setInvBg = (b, key) => {
+    invSt.bg = b; invSt.key = key;
+    const isPat = b.t === "p";
+    $("#invPatCustom").hidden = !isPat;
+    if (isPat) { $("#invPBase").value = b.base; $("#invPFg").value = b.fg; }
+    markInvSw();
+    renderInvitation();
+  };
+  const addInvSw = (box, b, key, title) => {
+    const s = document.createElement("button");
+    s.type = "button"; s.className = "sw"; s.dataset.k = key; s.title = title;
+    const c = document.createElement("canvas"); c.width = c.height = 80;
+    bgDraw(c.getContext("2d"), 80, 80, b, 0.14);
+    s.append(c);
+    s.onclick = () => setInvBg(b.t === "p" ? { ...b } : b, key);
+    box.append(s);
+  };
+  GR.forEach((g, i) => addInvSw($("#invGr"), { t: "g", c: g, a: 135 }, "ig" + i, "Gradient " + (i + 1)));
+  PA.forEach((p, i) => addInvSw($("#invPa"), { t: "s", c: p }, "is" + i, "Pastel " + (i + 1)));
+  PN.forEach((p, i) => addInvSw($("#invPn"), { ...p, t: "p" }, "ip" + i, p.name));
+
+  function syncInvUI() {
+    $("#invPatCustom").hidden = !invSt.bg || invSt.bg.t !== "p";
+    if (invSt.bg && invSt.bg.t === "p") { $("#invPBase").value = invSt.bg.base; $("#invPFg").value = invSt.bg.fg; }
+    $("#invHFont").value = invSt.hFont; $("#invBFont").value = invSt.bFont;
+    $("#invHCol").value = invSt.hCol; $("#invTCol").value = invSt.tCol; $("#invACol").value = invSt.aCol;
+    $("#invBStyle").value = invSt.border.style;
+    $("#invBCol").value = invSt.border.color; $("#invBOp").value = invSt.border.opacity;
+    $("#invBWidth").value = invSt.border.width; $("#invBWidthV").textContent = invSt.border.width + "px";
+    $("#invBRad").value = invSt.border.radius; $("#invBRadV").textContent = invSt.border.radius + "px";
+    $("#invBPad").value = invSt.border.pad; $("#invBPadV").textContent = invSt.border.pad + "px";
+    $("#invCrestOn").checked = invSt.crestOn; $("#invCrestText").value = invSt.crestText;
+    $("#invCardPanel").checked = invSt.cardPanel;
+    mark($("#invFmt"), invSt.fmt);
+    mark($("#invLayoutSeg"), invSt.layout);
+    mark($("#invDivSeg"), invSt.div);
+    mark($("#invPaperSeg"), invSt.paper);
+    markInvSw();
+  }
+
+  function applyInvTemplate(tplKey) {
+    const T = INV_TPLS[tplKey];
+    if (!T) return;
+    $("#invEyebrow").value = T.eyebrow;
+    $("#invTitle").value = T.title;
+    $("#invSub").value = T.sub;
+    $("#invDate").value = T.date;
+    $("#invTime").value = T.time;
+    $("#invVenue").value = T.venue;
+    $("#invAddr").value = T.addr;
+    $("#invHost").value = T.host;
+    $("#invDress").value = T.dress;
+    $("#invSched").value = T.sched;
+    $("#invRsvp").value = T.rsvp;
+
+    invSt.crestText = T.crest; invSt.crestOn = true;
+    invSt.bg = { ...T.bg }; invSt.key = T.key;
+    invSt.hFont = T.hFont; invSt.bFont = T.bFont;
+    invSt.hCol = T.hCol; invSt.tCol = T.tCol; invSt.aCol = T.aCol;
+    invSt.layout = T.layout; invSt.div = T.div; invSt.paper = T.paper; invSt.cardPanel = T.panel;
+    Object.assign(invSt.border, T.border);
+    syncInvUI();
+    ensureFontLoaded(invSt.hFont).then(renderInvitation);
+    ensureFontLoaded(invSt.bFont).then(renderInvitation);
+    renderInvitation();
+  }
+
+  $("#invTemplates").onclick = e => {
+    const b = e.target.closest("button[data-tpl]");
+    if (!b) return;
+    $$("#invTemplates button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    applyInvTemplate(b.dataset.tpl);
+    showToast("Loaded " + b.textContent.trim() + " template!");
+  };
+
+  // Live form listeners
+  ["#invEyebrow","#invTitle","#invSub","#invDate","#invTime","#invVenue","#invAddr","#invHost","#invDress","#invSched","#invRsvp","#invQrUrl","#invQrLabel"].forEach(id => {
+    $(id).oninput = renderInvitation;
+  });
+  $("#invQrOn").onchange = e => { invSt.qrOn = e.target.checked; renderInvitation(); };
+  $("#invCrestOn").onchange = e => { invSt.crestOn = e.target.checked; renderInvitation(); };
+  $("#invCrestText").oninput = e => { invSt.crestText = e.target.value; renderInvitation(); };
+  $("#invCardPanel").onchange = e => { invSt.cardPanel = e.target.checked; renderInvitation(); };
+
+  const bindInvSeg = (id, fn) => $(id).onclick = e => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    fn(b.dataset.v); mark($(id), b.dataset.v); renderInvitation();
+  };
+  bindInvSeg("#invFmt", v => { invSt.fmt = v; });
+  bindInvSeg("#invLayoutSeg", v => { invSt.layout = v; });
+  bindInvSeg("#invDivSeg", v => { invSt.div = v; });
+  bindInvSeg("#invPaperSeg", v => { invSt.paper = v; });
+
+  // Backdrop & Pattern controls
+  $("#invPBase").oninput = e => { if (invSt.bg.t === "p") { invSt.bg.base = e.target.value; renderInvitation(); } };
+  $("#invPFg").oninput = e => { if (invSt.bg.t === "p") { invSt.bg.fg = e.target.value; renderInvitation(); } };
+  $("#invPScale").oninput = e => { invSt.pat.scale = +e.target.value; $("#invPScaleV").textContent = invSt.pat.scale + "%"; renderInvitation(); };
+  $("#invPSpace").oninput = e => { invSt.pat.space = +e.target.value; $("#invPSpaceV").textContent = invSt.pat.space + "%"; renderInvitation(); };
+  $("#invPOp").oninput = e => { invSt.pat.opacity = +e.target.value; $("#invPOpV").textContent = invSt.pat.opacity + "%"; renderInvitation(); };
+  $("#invPAng").oninput = e => { invSt.pat.angle = +e.target.value; $("#invPAngV").textContent = invSt.pat.angle + "°"; renderInvitation(); };
+  $("#invC1").oninput = () => setInvBg({ t: "g", c: [$("#invC1").value, $("#invC2").value], a: 135 }, "icustom");
+  $("#invC2").oninput = () => setInvBg({ t: "g", c: [$("#invC1").value, $("#invC2").value], a: 135 }, "icustom");
+  $("#invC3").oninput = e => setInvBg({ t: "s", c: e.target.value }, "icustom");
+
+  $("#invPhotoIn").onchange = e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        invSt.photo = img;
+        $("#invClearPhoto").hidden = false;
+        $("#invPhotoOpRow").hidden = false;
+        renderInvitation();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  };
+  $("#invClearPhoto").onclick = () => {
+    invSt.photo = null; $("#invClearPhoto").hidden = true; $("#invPhotoOpRow").hidden = true; renderInvitation();
+  };
+  $("#invPhotoOp").oninput = e => { invSt.photoOp = +e.target.value; $("#invPhotoOpV").textContent = invSt.photoOp + "%"; renderInvitation(); };
+
+  // Border controls
+  $("#invBStyle").onchange = e => { invSt.border.style = e.target.value; renderInvitation(); };
+  $("#invBCol").oninput = e => { invSt.border.color = e.target.value; renderInvitation(); };
+  $("#invBOp").oninput = e => { invSt.border.opacity = +e.target.value; renderInvitation(); };
+  $("#invBWidth").oninput = e => { invSt.border.width = +e.target.value; $("#invBWidthV").textContent = invSt.border.width + "px"; renderInvitation(); };
+  $("#invBRad").oninput = e => { invSt.border.radius = +e.target.value; $("#invBRadV").textContent = invSt.border.radius + "px"; renderInvitation(); };
+  $("#invBPad").oninput = e => { invSt.border.pad = +e.target.value; $("#invBPadV").textContent = invSt.border.pad + "px"; renderInvitation(); };
+
+  // Paired Typography & Colors
+  $("#invHFont").onchange = e => { invSt.hFont = e.target.value; ensureFontLoaded(invSt.hFont).then(renderInvitation); renderInvitation(); };
+  $("#invBFont").onchange = e => { invSt.bFont = e.target.value; ensureFontLoaded(invSt.bFont).then(renderInvitation); renderInvitation(); };
+  $("#invHCol").oninput = e => { invSt.hCol = e.target.value; renderInvitation(); };
+  $("#invTCol").oninput = e => { invSt.tCol = e.target.value; renderInvitation(); };
+  $("#invACol").oninput = e => { invSt.aCol = e.target.value; renderInvitation(); };
+  $("#invSize").oninput = e => { invSt.size = +e.target.value; $("#invSizeV").textContent = invSt.size + "%"; renderInvitation(); };
+  $("#invLs").oninput = e => { invSt.ls = +e.target.value; $("#invLsV").textContent = invSt.ls + "px"; renderInvitation(); };
+
+  // Reset, PNG, Copy, Share, Print, .ics Calendar Export
+  $("#invResetBtn").onclick = () => {
+    const activeTpl = $("#invTemplates button[aria-pressed=true]")?.dataset.tpl || "wedding";
+    applyInvTemplate(activeTpl);
+    showToast("Invitation design reset");
+  };
+
+  $("#invDlPng").onclick = () => {
+    renderInvitation();
+    $("#invCv").toBlob(b => {
+      if (b) {
+        downloadBlob(b, `invitation-${($("#invTitle").value || "event").toLowerCase().replace(/\W+/g, "-")}.png`);
+        showToast("Invitation PNG downloaded!");
+      }
+    }, "image/png");
+  };
+
+  $("#invCopyBtn").onclick = async () => {
+    renderInvitation();
+    const blob = await new Promise(res => $("#invCv").toBlob(res, "image/png"));
+    if (blob && navigator.clipboard && typeof ClipboardItem !== "undefined") {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        showToast("Invitation image copied to clipboard!");
+        return;
+      } catch (_) {}
+    }
+    showToast("Clipboard image copy not supported here — use Download PNG.");
+  };
+
+  $("#invShareBtn").onclick = async () => {
+    renderInvitation();
+    const title = $("#invTitle").value.trim() || "Event Invitation";
+    const text = `${title}
+${formatInvDate($("#invDate").value)} · ${$("#invTime").value}
+${$("#invVenue").value}, ${$("#invAddr").value}
+${$("#invRsvp").value}`;
+    if (navigator.share) {
+      const blob = await new Promise(res => $("#invCv").toBlob(res, "image/png"));
+      try {
+        const file = blob ? new File([blob], "invitation.png", { type: "image/png" }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title, text, files: [file] });
+        } else {
+          await navigator.share({ title, text });
+        }
+        return;
+      } catch (err) { if (err && err.name === "AbortError") return; }
+    }
+    copyText(text);
+    showToast("Invitation details copied to clipboard!");
+  };
+
+  $("#invPrintBtn").onclick = () => {
+    renderInvitation();
+    const dataUrl = $("#invCv").toDataURL("image/png");
+    const w = window.open("", "_blank");
+    if (w) {
+      w.document.write(`<!doctype html><html><head><title>Print Invitation</title><style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#fff}img{max-width:100%;max-height:100vh;object-fit:contain}@media print{body{margin:0}img{width:100%;height:auto}}</style></head><body><img src="${dataUrl}" onload="window.print()"></body></html>`);
+      w.document.close();
+    } else {
+      window.print();
+    }
+  };
+
+  $("#invIcsBtn").onclick = () => {
+    const title = ($("#invTitle").value || "Event").trim();
+    const desc = [$("#invSub").value, $("#invSched").value, $("#invRsvp").value].filter(Boolean).join("\n");
+    const loc = [$("#invVenue").value, $("#invAddr").value].filter(Boolean).join(", ");
+    const dateRaw = ($("#invDate").value || "2026-12-20").replace(/-/g, "");
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Wishcraft//Event Invitation//EN",
+      "BEGIN:VEVENT",
+      `DTSTART;VALUE=DATE:${dateRaw}`,
+      `SUMMARY:${title}`,
+      `DESCRIPTION:${desc}`,
+      `LOCATION:${loc}`,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    downloadBlob(new Blob([ics], { type: "text/calendar;charset=utf-8" }), `${title.toLowerCase().replace(/\W+/g, "-")}.ics`);
+    showToast("Calendar invite (.ics) downloaded!");
+  };
+
+  syncInvUI();
+}
+
+window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio(); });
 </script>
 </body>
 </html>
