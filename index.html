@@ -355,7 +355,7 @@ footer{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,32px) 44px;tex
     </div>
     <div class="feat">
       <div><i>✍️</i><p style="margin:0"><b>Write &amp; Blend Tones</b><span>Combine multiple tones like Funny + Heartfelt with inside jokes and milestones.</span></p></div>
-      <div><i>🎨</i><p style="margin:0"><b>Style with Cursor Control</b><span>14 customizable patterns, 25 font families, photo uploads, borders, and Undo/Redo on canvas.</span></p></div>
+      <div><i>🎨</i><p style="margin:0"><b>Style with Cursor Control</b><span>34 customizable patterns, 52 font families, 10 scene transitions, 17 text motions, photo filters, and Undo/Redo on canvas.</span></p></div>
       <div><i>🎬</i><p style="margin:0"><b>Animate &amp; Share Anywhere</b><span>Export crisp PNG, MP4/WebM video with music, or dithered GIF—or share in one tap on mobile.</span></p></div>
     </div>
   </div>
@@ -459,6 +459,7 @@ We met at the chess club</textarea>
         </div>
         <div class="dl-group" id="dlGroup">
           <button class="btn soft" id="shareBtn" title="Share card or wish">📤 Share</button>
+          <button class="btn soft" id="copyImgBtn" title="Copy card image to clipboard">📋 Copy Image</button>
           <button class="go sm" id="dlPng">Download PNG</button>
           <button class="btn soft" id="btnPlayToggle" hidden>⏸ Pause</button>
           <button class="go sm" id="dlVideo" hidden>Download Video</button>
@@ -537,12 +538,16 @@ We met at the chess club</textarea>
               <button type="button" data-preset="deco">🏛️ Art Deco</button>
               <button type="button" data-preset="terrazzo">🧡 Terrazzo</button>
               <button type="button" data-preset="neon">⚡ Neon Night</button>
+              <button type="button" data-preset="sunset">🌅 Sunset Glow</button>
+              <button type="button" data-preset="sage">🌿 Sage Botanical</button>
+              <button type="button" data-preset="aurora">🌌 Cosmic Aurora</button>
+              <button type="button" data-preset="royal">👑 Royal Velvet</button>
             </div>
             <h5>Gradients</h5>
             <div class="sws" id="gr"></div>
             <h5>Pastels</h5>
             <div class="sws" id="pa"></div>
-            <h5>Patterns (18 Styles)</h5>
+            <h5>Patterns (34 Styles)</h5>
             <div class="sws" id="pn"></div>
 
             <div class="sub-box" id="patCustom" hidden>
@@ -579,8 +584,27 @@ We met at the chess club</textarea>
                 <button data-v="portrait" aria-pressed="true">⭕ Portrait Badge</button>
                 <button data-v="cover" aria-pressed="false">🖼️ Full Backdrop</button>
               </div>
+              <div class="seg" id="photoShapeRow" style="margin-bottom:8px">
+                <button data-v="circle" aria-pressed="true">● Circle</button>
+                <button data-v="rounded" aria-pressed="false">▢ Rounded</button>
+                <button data-v="heart" aria-pressed="false">♥ Heart</button>
+              </div>
+              <label for="photoFilter" style="margin:6px 0 4px;font-size:12px">Photo Filter</label>
+              <select id="photoFilter" class="in" style="padding:6px 10px;font-size:12.5px">
+                <option value="none">Original</option>
+                <option value="warm">Warm Golden</option>
+                <option value="bw">Classic B&amp;W</option>
+                <option value="vintage">Vintage Sepia</option>
+                <option value="vivid">Vivid Pop</option>
+              </select>
               <label class="rg">Opacity <input type="range" id="photoOp" min="15" max="100" value="90"><span class="val" id="photoOpV">90%</span></label>
             </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px">
+              <h5 style="margin:0">My Saved Styles</h5>
+              <button class="btn soft" id="saveStyleBtn" type="button" style="padding:5px 11px;font-size:11.5px">💾 Save Current</button>
+            </div>
+            <div id="savedStylesList" class="seg" style="margin-top:8px"></div>
           </div>
 
           <!-- TAB 3: Border -->
@@ -596,6 +620,9 @@ We met at the chess club</textarea>
               <option value="artdeco">Art Deco Stepped</option>
               <option value="botanical">Botanical Corners</option>
               <option value="neon">Neon Glow</option>
+              <option value="scalloped">Scalloped / Lace</option>
+              <option value="ribbon">Corner Ribbons</option>
+              <option value="gradient_glow">Gradient Frame</option>
             </select>
             <div class="sub-box" id="borderControls">
               <div class="own">
@@ -612,7 +639,8 @@ We met at the chess club</textarea>
           <div class="tab-pane" data-pane="font" role="tabpanel" hidden>
             <h4>Typography</h4>
             <div class="ty" id="ty"></div>
-            <label for="fontSelect" style="margin:6px 0 6px;font-size:12.5px">All Font Families (25)</label>
+            <label for="fontSelect" style="margin:6px 0 6px;font-size:12.5px">All Font Families (52)</label>
+            <input id="fontSearch" class="in" placeholder="Filter fonts (e.g. script, serif, mono)…" style="padding:7px 10px;font-size:12.5px;margin-bottom:6px" aria-label="Filter font families">
             <select id="fontSelect" class="in" style="padding:8px 12px;font-size:13.5px"></select>
 
             <div class="row2">
@@ -637,11 +665,24 @@ We met at the chess club</textarea>
               </div>
             </div>
             <label class="rg" style="margin-top:12px">Text size <input type="range" id="sz" min="65" max="140" value="100"><span class="val" id="szV">100%</span></label>
+            <label class="rg">Letter spacing <input type="range" id="ls" min="-2" max="14" value="0"><span class="val" id="lsV">0px</span></label>
+            <label class="rg">Line height <input type="range" id="lh" min="110" max="200" value="142"><span class="val" id="lhV">1.42</span></label>
 
-            <h5>Readability Helpers</h5>
+            <h5>Readability &amp; Text Effects</h5>
             <div class="seg">
               <button type="button" id="btnShadow" aria-pressed="false">✨ Text Shadow</button>
               <button type="button" id="btnBackdrop" aria-pressed="false">🪪 Backdrop Card</button>
+              <button type="button" id="btnTextGrad" aria-pressed="false">🌈 Gradient</button>
+              <button type="button" id="btnOutline" aria-pressed="false">🔲 Outline</button>
+            </div>
+            <div class="sub-box" id="textFxBox" hidden>
+              <div class="own" id="textGradRow" hidden>
+                <label>Grad 1 <input type="color" id="tg1" value="#fde68a"></label>
+                <label>Grad 2 <input type="color" id="tg2" value="#f2603a"></label>
+              </div>
+              <div class="own" id="textOutRow" style="margin-top:6px" hidden>
+                <label>Outline <input type="color" id="outCol" value="#2b1a13"></label>
+              </div>
             </div>
             <div class="contrast-box" id="contrastBox">
               <div>
@@ -665,18 +706,42 @@ We met at the chess club</textarea>
               <button data-v="9:16">9:16 Vertical</button>
             </div>
 
-            <h5>Text Animation</h5>
+            <h5>Scene / Card Transition</h5>
+            <select id="mTrans" class="in" style="padding:8px 12px;font-size:13.5px">
+              <option value="none" selected>None</option>
+              <option value="fade_black">Fade from Black</option>
+              <option value="fade_white">Fade from White</option>
+              <option value="zoom_in">Ken Burns Zoom In</option>
+              <option value="zoom_out">Ken Burns Zoom Out</option>
+              <option value="curtain">Curtain Reveal</option>
+              <option value="iris">Circle Iris Reveal</option>
+              <option value="wipe_up">Wipe Up</option>
+              <option value="wipe_right">Wipe Right</option>
+              <option value="spin_in">Gentle Spin Reveal</option>
+            </select>
+
+            <h5>Text Animation (17 Motions)</h5>
             <select id="mAnim" class="in" style="padding:8px 12px;font-size:13.5px">
               <option value="none">None</option>
               <option value="fade">Fade In</option>
               <option value="slide" selected>Slide Up</option>
+              <option value="slide_down">Slide Down</option>
+              <option value="slide_left">Slide from Left</option>
+              <option value="slide_right">Slide from Right</option>
+              <option value="pop_in">Pop &amp; Spring</option>
+              <option value="blur_in">Blur Reveal</option>
               <option value="typewriter">Typewriter</option>
+              <option value="stagger">Line-by-Line Stagger</option>
               <option value="zoom">Zoom Pulse</option>
               <option value="float">Gentle Float</option>
               <option value="bounce">Bounce</option>
+              <option value="wave">Gentle Wave</option>
+              <option value="flip">3D Flip Reveal</option>
+              <option value="pulse_glow">Neon Pulse Glow</option>
+              <option value="glitch">Glitch Flicker</option>
             </select>
 
-            <h5>Visual Effects</h5>
+            <h5>Visual Effects (16 Effects)</h5>
             <select id="mEffect" class="in" style="padding:8px 12px;font-size:13.5px">
               <option value="none">None</option>
               <option value="confetti" selected>Falling Confetti</option>
@@ -686,7 +751,26 @@ We met at the chess club</textarea>
               <option value="fireworks">Fireworks</option>
               <option value="petals">Falling Petals</option>
               <option value="bokeh">Bokeh Glow</option>
+              <option value="snow">Falling Snowflakes</option>
+              <option value="sparkles_rise">Rising Gold Sparkles</option>
+              <option value="bubbles">Floating Bubbles</option>
+              <option value="rain">Neon Rain</option>
+              <option value="butterflies">Fluttering Butterflies</option>
+              <option value="aurora">Aurora Shimmer</option>
+              <option value="embers">Warm Embers</option>
+              <option value="music_notes">Floating Music Notes</option>
             </select>
+
+            <div class="sub-box" style="margin-top:10px">
+              <label class="rg" style="margin-top:0">Speed <input type="range" id="mSpeed" min="50" max="200" value="100"><span class="val" id="mSpeedV">1.0x</span></label>
+              <label class="rg">Intensity <input type="range" id="mIntensity" min="25" max="200" value="100"><span class="val" id="mIntensityV">100%</span></label>
+              <div class="seg" id="mDurSeg" style="margin-top:8px">
+                <span style="font-size:12px;font-weight:600;color:var(--mute);margin-right:4px">Loop:</span>
+                <button data-v="3" aria-pressed="false">3s</button>
+                <button data-v="5" aria-pressed="true">5s</button>
+                <button data-v="8" aria-pressed="false">8s</button>
+              </div>
+            </div>
 
             <h5>Occasion &amp; Custom Music</h5>
             <select id="mTrack" class="in" style="padding:8px 12px;font-size:13.5px"></select>
@@ -895,7 +979,7 @@ const LANG_PACK = {
   }
 };
 
-/* 25 Font Families with Lazy Loading */
+/* 52 Font Families with Lazy Loading */
 const FONT_GROUPS = {
   "Serif": [
     { name: "Playfair Display", fb: "serif", k: 1.0, preloaded: true },
@@ -903,6 +987,11 @@ const FONT_GROUPS = {
     { name: "Fraunces", fb: "serif", k: 1.0, preloaded: true },
     { name: "Merriweather", fb: "serif", k: 0.92 },
     { name: "Lora", fb: "serif", k: 1.0 },
+    { name: "Libre Baskerville", fb: "serif", k: 0.94 },
+    { name: "PT Serif", fb: "serif", k: 0.98 },
+    { name: "EB Garamond", fb: "serif", k: 1.12 },
+    { name: "Bodoni Moda", fb: "serif", k: 1.02 },
+    { name: "Cinzel Decorative", fb: "serif", k: 0.92 },
     { name: "Georgia", fb: "serif", k: 0.96, sys: true }
   ],
   "Sans-Serif": [
@@ -911,13 +1000,24 @@ const FONT_GROUPS = {
     { name: "Poppins", fb: "sans-serif", k: 0.94 },
     { name: "Montserrat", fb: "sans-serif", k: 0.92 },
     { name: "Roboto", fb: "sans-serif", k: 0.98 },
-    { name: "Open Sans", fb: "sans-serif", k: 0.96 }
+    { name: "Open Sans", fb: "sans-serif", k: 0.96 },
+    { name: "Outfit", fb: "sans-serif", k: 0.98 },
+    { name: "Plus Jakarta Sans", fb: "sans-serif", k: 0.95 },
+    { name: "Nunito", fb: "sans-serif", k: 0.98 },
+    { name: "Quicksand", fb: "sans-serif", k: 0.96 },
+    { name: "Raleway", fb: "sans-serif", k: 0.96 },
+    { name: "Space Grotesk", fb: "sans-serif", k: 0.94 }
   ],
   "Display": [
     { name: "Oswald", fb: "sans-serif", k: 1.08 },
     { name: "Bebas Neue", fb: "sans-serif", k: 1.22 },
     { name: "Cinzel", fb: "serif", k: 0.95 },
-    { name: "Abril Fatface", fb: "serif", k: 1.02 }
+    { name: "Abril Fatface", fb: "serif", k: 1.02 },
+    { name: "Righteous", fb: "sans-serif", k: 1.0 },
+    { name: "Bungee", fb: "sans-serif", k: 0.88 },
+    { name: "Syne", fb: "sans-serif", k: 0.92 },
+    { name: "Alfa Slab One", fb: "serif", k: 0.92 },
+    { name: "Anton", fb: "sans-serif", k: 1.08 }
   ],
   "Handwriting / Script": [
     { name: "Pacifico", fb: "cursive", k: 1.02, preloaded: true },
@@ -925,11 +1025,27 @@ const FONT_GROUPS = {
     { name: "Dancing Script", fb: "cursive", k: 1.25 },
     { name: "Great Vibes", fb: "cursive", k: 1.32 },
     { name: "Sacramento", fb: "cursive", k: 1.38 },
-    { name: "Lobster", fb: "cursive", k: 1.06 }
+    { name: "Lobster", fb: "cursive", k: 1.06 },
+    { name: "Satisfy", fb: "cursive", k: 1.16 },
+    { name: "Kaushan Script", fb: "cursive", k: 1.12 },
+    { name: "Alex Brush", fb: "cursive", k: 1.32 },
+    { name: "Amatic SC", fb: "cursive", k: 1.36 },
+    { name: "Indie Flower", fb: "cursive", k: 1.18 },
+    { name: "Shadows Into Light", fb: "cursive", k: 1.22 },
+    { name: "Cookie", fb: "cursive", k: 1.34 }
+  ],
+  "Playful / Rounded": [
+    { name: "Fredoka", fb: "sans-serif", k: 1.0 },
+    { name: "Baloo 2", fb: "sans-serif", k: 1.0 },
+    { name: "Chewy", fb: "cursive", k: 1.1 },
+    { name: "Comfortaa", fb: "sans-serif", k: 0.94 }
   ],
   "Monospace": [
     { name: "JetBrains Mono", fb: "monospace", k: 0.88 },
     { name: "Space Mono", fb: "monospace", k: 0.88 },
+    { name: "Fira Code", fb: "monospace", k: 0.88 },
+    { name: "IBM Plex Mono", fb: "monospace", k: 0.88 },
+    { name: "Roboto Mono", fb: "monospace", k: 0.88 },
     { name: "Courier New", fb: "monospace", k: 0.9, sys: true }
   ]
 };
@@ -940,6 +1056,7 @@ const QUICK_FONTS = [
   { label: "Modern", family: "Inter" },
   { label: "Script", family: "Caveat" },
   { label: "Poetic", family: "Cormorant Garamond" },
+  { label: "Playful", family: "Fredoka" },
   { label: "Bold", family: "Bebas Neue" },
   { label: "Mono", family: "JetBrains Mono" }
 ];
@@ -991,7 +1108,23 @@ const PN = [
   { base: "#1a1025", fg: "#f472b6", k: "bokeh_bg", name: "Soft Bokeh" },
   { base: "#0c1428", fg: "#fde68a", k: "sparkles", name: "Gold Sparkles" },
   { base: "#1c2541", fg: "#d4af37", k: "arch", name: "Art Deco Arches" },
-  { base: "#faf5ef", fg: "#e07a5f", k: "terrazzo", name: "Modern Terrazzo" }
+  { base: "#faf5ef", fg: "#e07a5f", k: "terrazzo", name: "Modern Terrazzo" },
+  { base: "#0f172a", fg: "#38bdf8", k: "polka_ring", name: "Concentric Rings" },
+  { base: "#fff7ed", fg: "#ea580c", k: "plaid", name: "Tartan Plaid" },
+  { base: "#f5f5f4", fg: "#a8a29e", k: "brick", name: "Brickwork" },
+  { base: "#18181b", fg: "#e4e4e7", k: "houndstooth", name: "Houndstooth" },
+  { base: "#042f2e", fg: "#2dd4bf", k: "scales", name: "Mermaid Scales" },
+  { base: "#fef2f2", fg: "#f87171", k: "triangles", name: "Geometric Triangles" },
+  { base: "#fafaf9", fg: "#78716c", k: "crosshatch", name: "Crosshatch Sketch" },
+  { base: "#064e3b", fg: "#6ee7b7", k: "leaves", name: "Tropical Leaves" },
+  { base: "#0c4a6e", fg: "#e0f2fe", k: "snowflakes", name: "Winter Snowflakes" },
+  { base: "#2e1065", fg: "#f0abfc", k: "music_notes", name: "Musical Notes" },
+  { base: "#1e3a8a", fg: "#93c5fd", k: "bubbles", name: "Soap Bubbles" },
+  { base: "#090d16", fg: "#22d3ee", k: "circuit", name: "Tech Circuit" },
+  { base: "#31102f", fg: "#f9a8d4", k: "spiral", name: "Swirl Galaxies" },
+  { base: "#451a03", fg: "#fbbf24", k: "paisley", name: "Paisley Motifs" },
+  { base: "#fffbeb", fg: "#f43f5e", k: "streamers", name: "Party Streamers" },
+  { base: "#0f172a", fg: "#fef08a", k: "stars_moon", name: "Moons & Stars" }
 ];
 
 const AL = {
@@ -1018,8 +1151,12 @@ const st = {
   aiEndpoint: "",
   fmt: "story",
   mRatio: "9:16",
+  mTrans: "none",
   mAnim: "slide",
   mEffect: "confetti",
+  mSpeed: 100,
+  mIntensity: 100,
+  mDur: 5,
   mTrack: "Birthday",
   mPlaying: true,
   musicOn: false,
@@ -1039,10 +1176,17 @@ const cs = {
   align: "center",
   color: "#ffffff",
   size: 100,
+  letterSpacing: 0,
+  lineHeight: 142,
   textShadow: false,
   textBackdrop: false,
+  textGrad: false,
+  textGradC1: "#fde68a",
+  textGradC2: "#f2603a",
+  textOutline: false,
+  textOutlineCol: "#2b1a13",
   showGuides: true,
-  photo: { img: null, mode: "portrait", opacity: 90 },
+  photo: { img: null, mode: "portrait", opacity: 90, shape: "circle", filter: "none" },
   stickers: []
 };
 
@@ -1063,7 +1207,10 @@ function makeSnapshot() {
     cs: {
       bg: cs.bg, key: cs.key, pat: cs.pat, border: cs.border,
       font: cs.font, bold: cs.bold, italic: cs.italic, align: cs.align,
-      color: cs.color, size: cs.size, textShadow: cs.textShadow, textBackdrop: cs.textBackdrop, stickers: cs.stickers
+      color: cs.color, size: cs.size, letterSpacing: cs.letterSpacing, lineHeight: cs.lineHeight,
+      textShadow: cs.textShadow, textBackdrop: cs.textBackdrop,
+      textGrad: cs.textGrad, textGradC1: cs.textGradC1, textGradC2: cs.textGradC2,
+      textOutline: cs.textOutline, textOutlineCol: cs.textOutlineCol, stickers: cs.stickers
     },
     elState
   });
@@ -1126,12 +1273,19 @@ function scheduleSaveDraft() {
         pick: st.pick,
         fmt: st.fmt,
         mRatio: st.mRatio,
+        mTrans: st.mTrans,
         mAnim: st.mAnim,
         mEffect: st.mEffect,
+        mSpeed: st.mSpeed,
+        mIntensity: st.mIntensity,
+        mDur: st.mDur,
         cs: {
           bg: cs.bg, key: cs.key, pat: cs.pat, border: cs.border,
           font: cs.font, bold: cs.bold, italic: cs.italic, align: cs.align,
-          color: cs.color, size: cs.size, textShadow: cs.textShadow, textBackdrop: cs.textBackdrop, stickers: cs.stickers
+          color: cs.color, size: cs.size, letterSpacing: cs.letterSpacing, lineHeight: cs.lineHeight,
+          textShadow: cs.textShadow, textBackdrop: cs.textBackdrop,
+          textGrad: cs.textGrad, textGradC1: cs.textGradC1, textGradC2: cs.textGradC2,
+          textOutline: cs.textOutline, textOutlineCol: cs.textOutlineCol, stickers: cs.stickers
         },
         elState
       };
@@ -1165,13 +1319,18 @@ function loadSavedDraft() {
     st.pick = Math.min(d.pick || 0, d.wishes.length - 1);
     if (d.fmt) st.fmt = d.fmt;
     if (d.mRatio) st.mRatio = d.mRatio;
+    if (d.mTrans) st.mTrans = d.mTrans;
     if (d.mAnim) st.mAnim = d.mAnim;
     if (d.mEffect) st.mEffect = d.mEffect;
+    if (d.mSpeed) st.mSpeed = d.mSpeed;
+    if (d.mIntensity) st.mIntensity = d.mIntensity;
+    if (d.mDur) st.mDur = d.mDur;
     if (d.cs) {
-      const { pat, border, ...restCs } = d.cs;
+      const { pat, border, photo, ...restCs } = d.cs;
       Object.assign(cs, restCs);
       if (pat) Object.assign(cs.pat, pat);
       if (border) Object.assign(cs.border, border);
+      if (photo) Object.assign(cs.photo, photo);
     }
     if (!Array.isArray(cs.stickers)) cs.stickers = [];
     if (d.elState) Object.assign(elState, d.elState);
@@ -1840,8 +1999,168 @@ function bgDraw(c, W, H, b, sc, patCfg) {
       c.closePath(); c.fill();
       c.restore();
     }
+  } else if (b.k === "polka_ring") {
+    const sp = 110 * u * pSpace, rad = 28 * u * pScale;
+    c.lineWidth = Math.max(1.5, 4 * u * pScale);
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath(); c.arc(x, y, rad, 0, Math.PI * 2); c.stroke();
+        c.beginPath(); c.arc(x, y, rad * 0.48, 0, Math.PI * 2); c.stroke();
+      }
+    }
+  } else if (b.k === "plaid") {
+    const sp = 110 * u * pSpace, w1 = 22 * u * pScale, w2 = 8 * u * pScale;
+    for (let x = x0; x < x1; x += sp) {
+      c.save(); c.globalAlpha = pOp * 0.45; c.fillRect(x, y0, w1, y1 - y0);
+      c.globalAlpha = pOp * 0.8; c.fillRect(x + w1 + 8 * u, y0, w2, y1 - y0); c.restore();
+    }
+    for (let y = y0; y < y1; y += sp) {
+      c.save(); c.globalAlpha = pOp * 0.45; c.fillRect(x0, y, x1 - x0, w1);
+      c.globalAlpha = pOp * 0.8; c.fillRect(x0, y + w1 + 8 * u, x1 - x0, w2); c.restore();
+    }
+  } else if (b.k === "brick") {
+    const bw = 92 * u * pSpace * pScale, bh = 46 * u * pSpace * pScale;
+    c.lineWidth = Math.max(1.5, 3 * u * pScale);
+    for (let y = y0, row = 0; y < y1; y += bh, row++) {
+      const off = (row % 2) * (bw / 2);
+      for (let x = x0 - bw; x < x1 + bw; x += bw) {
+        c.strokeRect(x + off, y, bw, bh);
+      }
+    }
+  } else if (b.k === "houndstooth") {
+    const sp = 68 * u * pSpace, sz = 18 * u * pScale;
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath();
+        c.moveTo(x - sz, y); c.lineTo(x, y - sz); c.lineTo(x + sz, y);
+        c.lineTo(x + sz * 0.4, y + sz); c.lineTo(x, y + sz * 0.35); c.lineTo(x - sz * 0.4, y + sz);
+        c.closePath(); c.fill();
+      }
+    }
+  } else if (b.k === "scales") {
+    const sp = 76 * u * pSpace, rad = 38 * u * pScale;
+    c.lineWidth = Math.max(1.5, 3 * u * pScale);
+    for (let y = y0, j = 0; y < y1 + rad; y += sp * 0.55, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1 + rad; x += sp) {
+        c.beginPath(); c.arc(x, y, rad, 0, Math.PI); c.stroke();
+      }
+    }
+  } else if (b.k === "triangles") {
+    const sp = 78 * u * pSpace, sz = 24 * u * pScale;
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath();
+        if ((j + Math.round(x / sp)) % 2 === 0) {
+          c.moveTo(x, y - sz); c.lineTo(x + sz * 0.86, y + sz * 0.6); c.lineTo(x - sz * 0.86, y + sz * 0.6);
+        } else {
+          c.moveTo(x, y + sz); c.lineTo(x + sz * 0.86, y - sz * 0.6); c.lineTo(x - sz * 0.86, y - sz * 0.6);
+        }
+        c.closePath(); c.fill();
+      }
+    }
+  } else if (b.k === "crosshatch") {
+    const sp = 42 * u * pSpace;
+    c.lineWidth = Math.max(1, 2 * u * pScale);
+    for (let i = x0 - H; i < x1 + H; i += sp) {
+      c.beginPath(); c.moveTo(i, y0); c.lineTo(i + (y1 - y0) * 0.7, y1); c.stroke();
+      c.beginPath(); c.moveTo(i, y0); c.lineTo(i - (y1 - y0) * 0.7, y1); c.stroke();
+    }
+  } else if (b.k === "leaves") {
+    const sp = 115 * u * pSpace, sz = 26 * u * pScale;
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.save(); c.translate(x, y); c.rotate((j % 2 ? 0.5 : -0.5));
+        c.beginPath(); c.ellipse(0, 0, sz, sz * 0.42, 0, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(sz * 0.4, -sz * 0.55, sz * 0.75, sz * 0.32, -0.7, 0, Math.PI * 2); c.fill();
+        c.restore();
+      }
+    }
+  } else if (b.k === "snowflakes") {
+    const sp = 104 * u * pSpace;
+    c.font = `${36 * u * pScale}px sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) c.fillText("❄", x, y);
+    }
+  } else if (b.k === "music_notes") {
+    const sp = 104 * u * pSpace;
+    c.font = `${34 * u * pScale}px sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) c.fillText((j % 2 ? "♪" : "♫"), x, y);
+    }
+  } else if (b.k === "bubbles") {
+    const n = Math.round(34 / pSpace) + 10;
+    c.lineWidth = Math.max(1.5, 3 * u * pScale);
+    for (let i = 0; i < n; i++) {
+      const bx = rnd() * W, by = rnd() * H, br = (14 + rnd() * 38) * u * pScale;
+      c.beginPath(); c.arc(bx, by, br, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.arc(bx - br * 0.3, by - br * 0.3, br * 0.18, 0, Math.PI * 2); c.fill();
+    }
+  } else if (b.k === "circuit") {
+    const sp = 90 * u * pSpace, dot = 5 * u * pScale;
+    c.lineWidth = Math.max(1.5, 2.5 * u * pScale);
+    for (let y = y0; y < y1; y += sp) {
+      for (let x = x0; x < x1; x += sp) {
+        if (rnd() > 0.35) {
+          c.beginPath(); c.moveTo(x, y); c.lineTo(x + sp * 0.5, y); c.lineTo(x + sp * 0.75, y + sp * 0.35); c.stroke();
+          c.beginPath(); c.arc(x + sp * 0.75, y + sp * 0.35, dot, 0, Math.PI * 2); c.fill();
+        }
+      }
+    }
+  } else if (b.k === "spiral") {
+    const sp = 130 * u * pSpace, maxR = 36 * u * pScale;
+    c.lineWidth = Math.max(1.5, 2.8 * u * pScale);
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath();
+        for (let a = 0; a < Math.PI * 4.5; a += 0.25) {
+          const r = (a / (Math.PI * 4.5)) * maxR;
+          const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+          if (a === 0) c.moveTo(px, py); else c.lineTo(px, py);
+        }
+        c.stroke();
+      }
+    }
+  } else if (b.k === "paisley") {
+    const sp = 120 * u * pSpace, sz = 28 * u * pScale;
+    c.lineWidth = Math.max(1.5, 2.8 * u * pScale);
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.save(); c.translate(x, y); c.rotate((j % 2 ? 0.6 : -0.6));
+        c.beginPath();
+        c.moveTo(0, -sz); c.bezierCurveTo(sz * 0.9, -sz * 0.3, sz * 0.7, sz, 0, sz);
+        c.bezierCurveTo(-sz * 0.7, sz, -sz * 0.5, 0, 0, -sz);
+        c.stroke();
+        c.beginPath(); c.arc(0, sz * 0.35, sz * 0.22, 0, Math.PI * 2); c.fill();
+        c.restore();
+      }
+    }
+  } else if (b.k === "streamers") {
+    const cl = [b.fg, "#f59e0b", "#10b981", "#3b82f6", "#a855f7"];
+    const n = Math.round(42 / pSpace) + 12;
+    c.lineWidth = Math.max(2, 5 * u * pScale); c.lineCap = "round";
+    for (let i = 0; i < n; i++) {
+      const sx = rnd() * W, sy = rnd() * H, len = (36 + rnd() * 34) * u * pScale;
+      c.save(); c.translate(sx, sy); c.rotate(rnd() * Math.PI * 2);
+      c.strokeStyle = cl[i % cl.length];
+      c.beginPath(); c.moveTo(-len / 2, 0); c.bezierCurveTo(-len / 6, -len * 0.35, len / 6, len * 0.35, len / 2, 0); c.stroke();
+      c.restore();
+    }
+  } else if (b.k === "stars_moon") {
+    const sp = 120 * u * pSpace;
+    c.font = `${32 * u * pScale}px sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) c.fillText((j + Math.round(x / sp)) % 2 ? "🌙" : "✦", x, y);
+    }
   }
   c.restore();
+}
+
+function getPhotoFilterCSS(f) {
+  if (f === "warm") return "sepia(0.28) saturate(1.3) brightness(1.04)";
+  if (f === "bw") return "grayscale(1) contrast(1.12)";
+  if (f === "vintage") return "sepia(0.65) contrast(0.95) brightness(0.98)";
+  if (f === "vivid") return "saturate(1.45) contrast(1.08)";
+  return "none";
 }
 
 function drawCoverPhoto(c, W, H, img, opacity) {
@@ -1853,6 +2172,7 @@ function drawCoverPhoto(c, W, H, img, opacity) {
   else { dw = W; dh = W / ir; dx = 0; dy = (H - dh) / 2; }
   c.save();
   c.globalAlpha = opacity / 100;
+  c.filter = getPhotoFilterCSS(cs.photo.filter);
   c.drawImage(img, dx, dy, dw, dh);
   c.restore();
 }
@@ -1929,6 +2249,28 @@ function drawBorder(c, W, H) {
     c.beginPath(); c.roundRect(x, y, w, h, rad); c.stroke();
     c.shadowBlur = 12;
     c.beginPath(); c.roundRect(x, y, w, h, rad); c.stroke();
+  } else if (B.style === "scalloped") {
+    const step = Math.max(24, B.width * 5);
+    c.beginPath();
+    for (let sx = x; sx <= x + w; sx += step) { c.moveTo(sx + step / 2, y); c.arc(sx, y, step / 2, 0, Math.PI, false); }
+    for (let sx = x; sx <= x + w; sx += step) { c.moveTo(sx + step / 2, y + h); c.arc(sx, y + h, step / 2, Math.PI, 0, false); }
+    for (let sy = y; sy <= y + h; sy += step) { c.moveTo(x, sy + step / 2); c.arc(x, sy, step / 2, Math.PI * 0.5, Math.PI * 1.5, false); }
+    for (let sy = y; sy <= y + h; sy += step) { c.moveTo(x + w, sy + step / 2); c.arc(x + w, sy, step / 2, Math.PI * 1.5, Math.PI * 0.5, false); }
+    c.stroke();
+  } else if (B.style === "ribbon") {
+    c.beginPath(); c.roundRect(x, y, w, h, rad); c.stroke();
+    c.fillStyle = B.color;
+    const rLen = 78;
+    [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+      c.beginPath();
+      c.moveTo(cx, cy + sy * rLen); c.lineTo(cx + sx * rLen, cy); c.lineTo(cx + sx * (rLen - 22), cy); c.lineTo(cx, cy + sy * (rLen - 22));
+      c.closePath(); c.fill();
+    });
+  } else if (B.style === "gradient_glow") {
+    const grd = c.createLinearGradient(x, y, x + w, y + h);
+    grd.addColorStop(0, B.color); grd.addColorStop(0.5, "#fde68a"); grd.addColorStop(1, "#f2603a");
+    c.strokeStyle = grd;
+    c.beginPath(); c.roundRect(x, y, w, h, rad); c.stroke();
   } else {
     c.beginPath(); c.roundRect(x, y, w, h, rad); c.stroke();
   }
@@ -1943,6 +2285,8 @@ const FX_PARTICLES = Array.from({ length: 55 }, (_, i) => ({
 
 function drawEffect(c, W, H, effect, tSec) {
   if (!effect || effect === "none") return;
+  const inten = (st.mIntensity || 100) / 100;
+  const countFor = base => Math.max(4, Math.min(FX_PARTICLES.length, Math.round(base * inten)));
   c.save();
   if (effect === "confetti") {
     const colors = ["#ff7e5f", "#fde68a", "#43c6ac", "#c084fc", "#fb7185", "#38bdf8"];
@@ -2019,13 +2363,95 @@ function drawEffect(c, W, H, effect, tSec) {
       c.restore();
     });
   } else if (effect === "bokeh") {
-    FX_PARTICLES.slice(0, 22).forEach(p => {
+    FX_PARTICLES.slice(0, countFor(22)).forEach(p => {
       const x = ((p.x + Math.cos(tSec * 0.4 + p.phase) * 0.03) * W + W) % W;
       const y = ((p.y + Math.sin(tSec * 0.35 + p.phase) * 0.03) * H + H) % H;
       const r = 45 + p.size * 70;
       c.globalAlpha = 0.12 + 0.08 * Math.sin(tSec + p.phase);
       c.fillStyle = "#ffffff";
       c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    });
+  } else if (effect === "snow") {
+    c.fillStyle = "#ffffff";
+    FX_PARTICLES.slice(0, countFor(48)).forEach(p => {
+      const x = ((p.x + Math.sin(tSec * 1.1 + p.phase) * 0.035) * W + W) % W;
+      const y = ((p.y + tSec * p.vy * 0.14) % 1) * H;
+      c.globalAlpha = 0.45 + 0.45 * p.size;
+      c.beginPath(); c.arc(x, y, 4 + p.size * 8, 0, Math.PI * 2); c.fill();
+    });
+  } else if (effect === "sparkles_rise") {
+    c.textAlign = "center"; c.textBaseline = "middle";
+    FX_PARTICLES.slice(0, countFor(38)).forEach((p, i) => {
+      const x = ((p.x + Math.sin(tSec * 1.6 + p.phase) * 0.025) * W + W) % W;
+      const y = (1 - ((p.y + tSec * p.vy * 0.19) % 1)) * H;
+      c.globalAlpha = 0.35 + 0.6 * Math.abs(Math.sin(tSec * 3 + p.phase));
+      c.fillStyle = i % 2 ? "#fde68a" : "#ffffff";
+      c.font = `${16 + p.size * 24}px sans-serif`;
+      c.fillText("✨", x, y);
+    });
+  } else if (effect === "bubbles") {
+    c.strokeStyle = "rgba(255,255,255,0.75)";
+    c.lineWidth = 3;
+    FX_PARTICLES.slice(0, countFor(28)).forEach(p => {
+      const x = ((p.x + Math.sin(tSec * 0.9 + p.phase) * 0.04) * W + W) % W;
+      const y = (1 - ((p.y + tSec * p.vy * 0.13) % 1)) * H;
+      const r = 14 + p.size * 34;
+      c.globalAlpha = 0.42;
+      c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.arc(x - r * 0.32, y - r * 0.32, r * 0.16, 0, Math.PI * 2);
+      c.fillStyle = "rgba(255,255,255,0.65)"; c.fill();
+    });
+  } else if (effect === "rain") {
+    c.lineWidth = 3; c.lineCap = "round";
+    FX_PARTICLES.slice(0, countFor(50)).forEach((p, i) => {
+      const x = p.x * W;
+      const y = ((p.y + tSec * p.vy * 0.55) % 1) * H;
+      c.globalAlpha = 0.55;
+      c.strokeStyle = i % 2 ? "#38bdf8" : "#c084fc";
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x - 10, y + 36); c.stroke();
+    });
+  } else if (effect === "butterflies") {
+    c.textAlign = "center"; c.textBaseline = "middle";
+    FX_PARTICLES.slice(0, countFor(18)).forEach(p => {
+      const x = ((p.x + Math.sin(tSec * 1.4 + p.phase) * 0.08) * W + W) % W;
+      const y = (1 - ((p.y + tSec * p.vy * 0.11) % 1)) * H;
+      const flap = 0.7 + 0.3 * Math.sin(tSec * 8 + p.phase);
+      c.save(); c.translate(x, y); c.scale(flap, 1);
+      c.globalAlpha = 0.88;
+      c.font = `${28 + p.size * 24}px sans-serif`;
+      c.fillText("🦋", 0, 0);
+      c.restore();
+    });
+  } else if (effect === "aurora") {
+    for (let b = 0; b < 3; b++) {
+      const yBase = H * (0.22 + b * 0.18) + Math.sin(tSec * 0.8 + b) * 45;
+      const g = c.createLinearGradient(0, yBase - 90, W, yBase + 90);
+      g.addColorStop(0, "rgba(56,189,248,0)");
+      g.addColorStop(0.5, b === 1 ? "rgba(167,139,250,0.22)" : "rgba(52,211,153,0.22)");
+      g.addColorStop(1, "rgba(56,189,248,0)");
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(0, yBase - 80);
+      c.bezierCurveTo(W * 0.35, yBase - 140 + Math.sin(tSec + b) * 50, W * 0.65, yBase + 60, W, yBase - 60);
+      c.lineTo(W, yBase + 140); c.lineTo(0, yBase + 140); c.closePath(); c.fill();
+    }
+  } else if (effect === "embers") {
+    FX_PARTICLES.slice(0, countFor(40)).forEach((p, i) => {
+      const x = ((p.x + Math.sin(tSec * 2.2 + p.phase) * 0.04) * W + W) % W;
+      const y = (1 - ((p.y + tSec * p.vy * 0.24) % 1)) * H;
+      c.globalAlpha = 0.4 + 0.55 * Math.abs(Math.sin(tSec * 4 + p.phase));
+      c.fillStyle = i % 2 ? "#fb923c" : "#fde047";
+      c.beginPath(); c.arc(x, y, 3 + p.size * 6, 0, Math.PI * 2); c.fill();
+    });
+  } else if (effect === "music_notes") {
+    c.textAlign = "center"; c.textBaseline = "middle";
+    FX_PARTICLES.slice(0, countFor(24)).forEach((p, i) => {
+      const x = ((p.x + Math.sin(tSec * 1.3 + p.phase) * 0.05) * W + W) % W;
+      const y = (1 - ((p.y + tSec * p.vy * 0.15) % 1)) * H;
+      c.globalAlpha = 0.72;
+      c.fillStyle = i % 2 ? "#fde68a" : "#ffffff";
+      c.font = `${28 + p.size * 24}px sans-serif`;
+      c.fillText(i % 2 ? "♪" : "♫", x, y);
     });
   }
   c.restore();
@@ -2079,16 +2505,48 @@ function syncCardTextInputs() {
 let animStart = performance.now();
 
 function renderFrame(c, W, H, tSec, hideGuides) {
+  const isMotion = st.fmt === "motion";
+  const speed = (st.mSpeed || 100) / 100;
+  const dur = st.mDur || 5;
+  const sTime = tSec * speed;
+  const loopT = tSec % dur;
+  const transP = isMotion ? Math.min(1, loopT / Math.min(1.4, dur * 0.45)) : 1;
+
+  c.save();
   c.globalAlpha = 1;
   c.letterSpacing = "0px";
+
+  // Scene Transition clipping & transforms
+  if (isMotion && st.mTrans && st.mTrans !== "none") {
+    if (st.mTrans === "zoom_in") {
+      const zs = 1 + (loopT / dur) * 0.12;
+      c.translate(W / 2, H / 2); c.scale(zs, zs); c.translate(-W / 2, -H / 2);
+    } else if (st.mTrans === "zoom_out") {
+      const zs = 1.12 - (loopT / dur) * 0.12;
+      c.translate(W / 2, H / 2); c.scale(zs, zs); c.translate(-W / 2, -H / 2);
+    } else if (st.mTrans === "spin_in") {
+      const e = 1 - Math.pow(1 - transP, 3);
+      c.translate(W / 2, H / 2); c.rotate((1 - e) * -0.18); c.scale(0.85 + 0.15 * e, 0.85 + 0.15 * e); c.translate(-W / 2, -H / 2);
+    } else if (st.mTrans === "iris") {
+      const r = Math.hypot(W / 2, H / 2) * Math.pow(transP, 0.85);
+      c.beginPath(); c.arc(W / 2, H / 2, Math.max(10, r), 0, Math.PI * 2); c.clip();
+    } else if (st.mTrans === "wipe_up") {
+      const h = H * (1 - Math.pow(1 - transP, 2));
+      c.beginPath(); c.rect(0, H - h, W, h); c.clip();
+    } else if (st.mTrans === "wipe_right") {
+      const w = W * (1 - Math.pow(1 - transP, 2));
+      c.beginPath(); c.rect(0, 0, w, H); c.clip();
+    }
+  }
+
   bgDraw(c, W, H, cs.bg, W / 1080, cs.pat);
 
   if (cs.photo.img && cs.photo.mode === "cover") {
     drawCoverPhoto(c, W, H, cs.photo.img, cs.photo.opacity);
   }
 
-  if (st.fmt === "motion") {
-    drawEffect(c, W, H, st.mEffect, tSec);
+  if (isMotion) {
+    drawEffect(c, W, H, st.mEffect, sTime);
   }
 
   drawBorder(c, W, H);
@@ -2100,23 +2558,36 @@ function renderFrame(c, W, H, tSec, hideGuides) {
   const maxW = W * 0.76;
   const texts = getElementTexts();
 
-  const isMotion = st.fmt === "motion";
-  const loopT = tSec % 5.0;
-  let animAlpha = 1, animY = 0, animScale = 1;
+  let animAlpha = 1, animX = 0, animY = 0, animScale = 1, animScaleY = 1, animBlur = 0, glowExtra = 0;
   let bodyRenderText = texts.body;
 
   if (isMotion) {
-    if (st.mAnim === "fade") animAlpha = Math.min(1, loopT / 1.2);
-    else if (st.mAnim === "slide") {
-      const p = Math.min(1, loopT / 1.0);
-      animAlpha = p;
-      animY = (1 - Math.pow(1 - p, 3)) * 90;
-    } else if (st.mAnim === "typewriter") {
-      const frac = Math.min(1, loopT / 3.4);
+    const enterP = Math.min(1, (loopT * speed) / 1.0);
+    const easeOut = 1 - Math.pow(1 - enterP, 3);
+    if (st.mAnim === "fade") animAlpha = Math.min(1, (loopT * speed) / 1.2);
+    else if (st.mAnim === "slide") { animAlpha = enterP; animY = (1 - easeOut) * 95; }
+    else if (st.mAnim === "slide_down") { animAlpha = enterP; animY = -(1 - easeOut) * 95; }
+    else if (st.mAnim === "slide_left") { animAlpha = enterP; animX = -(1 - easeOut) * 140; }
+    else if (st.mAnim === "slide_right") { animAlpha = enterP; animX = (1 - easeOut) * 140; }
+    else if (st.mAnim === "pop_in") {
+      animAlpha = Math.min(1, enterP * 1.4);
+      const s = enterP < 0.7 ? (enterP / 0.7) * 1.12 : 1.12 - ((enterP - 0.7) / 0.3) * 0.12;
+      animScale = Math.max(0.2, s);
+    }
+    else if (st.mAnim === "blur_in") { animAlpha = enterP; animBlur = (1 - easeOut) * 18; }
+    else if (st.mAnim === "typewriter") {
+      const frac = Math.min(1, loopT / (dur * 0.68));
       bodyRenderText = texts.body.slice(0, Math.max(1, Math.floor(texts.body.length * frac)));
-    } else if (st.mAnim === "zoom") animScale = 1 + 0.045 * Math.sin(tSec * 2.4);
-    else if (st.mAnim === "float") animY = Math.sin(tSec * 2.0) * 18;
-    else if (st.mAnim === "bounce") animY = -Math.abs(Math.sin(tSec * 3.0)) * 28;
+    }
+    else if (st.mAnim === "zoom") animScale = 1 + 0.045 * Math.sin(sTime * 2.4);
+    else if (st.mAnim === "float") animY = Math.sin(sTime * 2.0) * 18;
+    else if (st.mAnim === "bounce") animY = -Math.abs(Math.sin(sTime * 3.0)) * 28;
+    else if (st.mAnim === "wave") { animX = Math.sin(sTime * 2.1) * 16; animY = Math.cos(sTime * 4.2) * 8; }
+    else if (st.mAnim === "flip") { animAlpha = enterP; animScaleY = Math.max(0.08, easeOut); }
+    else if (st.mAnim === "pulse_glow") { glowExtra = 14 + 14 * Math.sin(sTime * 3.5); }
+    else if (st.mAnim === "glitch") {
+      if (Math.sin(sTime * 19) > 0.82) { animX = (Math.sin(sTime * 53) * 14); animAlpha = 0.82; }
+    }
   }
 
   const hasPortrait = !!(cs.photo.img && cs.photo.mode === "portrait");
@@ -2126,6 +2597,7 @@ function renderFrame(c, W, H, tSec, hideGuides) {
   const titleW = cs.bold ? "700" : "600";
   const bodyW = cs.bold ? "700" : "400";
 
+  const lhRatio = (cs.lineHeight || 142) / 100;
   for (let i = 0; i < 36; i++) {
     tS = W * 0.092 * k;
     bS = W * 0.039 * k * fObj.k;
@@ -2134,7 +2606,7 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     tl = wrapLines(c, texts.title, maxW);
     c.font = getFontStr(bodyW, bS, fObj.name, fObj.fb, cs.italic);
     bl = wrapLines(c, texts.body, maxW);
-    tH = portraitH + lS * 2.8 + tl.length * tS * 1.15 + bS * 0.8 + bl.reduce((s, l) => s + (l ? bS * 1.42 : bS * 0.7), 0);
+    tH = portraitH + lS * 2.8 + tl.length * tS * 1.15 + bS * 0.8 + bl.reduce((s, l) => s + (l ? bS * lhRatio : bS * 0.7), 0);
     if (tH < H * 0.76) break;
     k *= 0.94;
   }
@@ -2147,7 +2619,7 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     c.save();
     c.globalAlpha = animAlpha;
     c.fillStyle = isLightText ? "rgba(20, 12, 10, 0.52)" : "rgba(255, 250, 245, 0.78)";
-    const bx = W * 0.08, by = Math.max(cs.border.pad + 22, startY - 36 + animY);
+    const bx = W * 0.08 + animX, by = Math.max(cs.border.pad + 22, startY - 36 + animY);
     const bw = W * 0.84, bh = Math.min(H - by - cs.border.pad - 22, tH + 72);
     c.beginPath(); c.roundRect(bx, by, bw, bh, 36); c.fill();
     c.strokeStyle = isLightText ? "rgba(255,255,255,0.16)" : "rgba(43,26,19,0.12)";
@@ -2156,14 +2628,29 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     c.restore();
   }
 
-  // Optional Circular Portrait Badge
+  // Optional Portrait Badge (Circle, Rounded, or Heart)
   if (hasPortrait) {
     const r = W * 0.09;
-    const px = al === "left" ? baseX + r : al === "right" ? baseX - r : W / 2;
+    const px = (al === "left" ? baseX + r : al === "right" ? baseX - r : W / 2) + animX;
     const py = startY + r + animY;
+    const drawShapePath = () => {
+      c.beginPath();
+      if (cs.photo.shape === "rounded") {
+        c.roundRect(px - r, py - r, r * 2, r * 2, r * 0.36);
+      } else if (cs.photo.shape === "heart") {
+        const hs = r * 1.05;
+        c.moveTo(px, py + hs * 0.85);
+        c.bezierCurveTo(px - hs * 1.4, py + hs * 0.1, px - hs * 0.9, py - hs * 1.05, px, py - hs * 0.35);
+        c.bezierCurveTo(px + hs * 0.9, py - hs * 1.05, px + hs * 1.4, py + hs * 0.1, px, py + hs * 0.85);
+      } else {
+        c.arc(px, py, r, 0, Math.PI * 2);
+      }
+      c.closePath();
+    };
     c.save();
     c.globalAlpha = (cs.photo.opacity / 100) * animAlpha;
-    c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.closePath();
+    c.filter = getPhotoFilterCSS(cs.photo.filter);
+    drawShapePath();
     c.clip();
     const img = cs.photo.img;
     const s = Math.max((r * 2) / img.width, (r * 2) / img.height);
@@ -2173,7 +2660,8 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     c.globalAlpha = animAlpha;
     c.strokeStyle = col;
     c.lineWidth = 5;
-    c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.stroke();
+    drawShapePath();
+    c.stroke();
     c.restore();
   }
 
@@ -2185,11 +2673,33 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     return xPos - width / 2;
   }
   function applyShadow(ctx) {
-    if (cs.textShadow) {
+    if (glowExtra > 0) {
+      ctx.shadowColor = col;
+      ctx.shadowBlur = glowExtra;
+      ctx.shadowOffsetY = 0;
+    } else if (cs.textShadow) {
       ctx.shadowColor = "rgba(0,0,0,0.48)";
       ctx.shadowBlur = 16;
       ctx.shadowOffsetY = 4;
     }
+  }
+  function getTextFill(ctx, x, y, h) {
+    if (!cs.textGrad) return col;
+    const grd = ctx.createLinearGradient(x - W * 0.25, y, x + W * 0.25, y + Math.max(40, h));
+    grd.addColorStop(0, cs.textGradC1);
+    grd.addColorStop(1, cs.textGradC2);
+    return grd;
+  }
+  function drawStyledText(ctx, str, x, y, fs) {
+    if (cs.textOutline) {
+      ctx.save();
+      ctx.strokeStyle = cs.textOutlineCol;
+      ctx.lineWidth = Math.max(2, fs * 0.08);
+      ctx.lineJoin = "round";
+      ctx.strokeText(str, x, y);
+      ctx.restore();
+    }
+    ctx.fillText(str, x, y);
   }
 
   // 1) Occasion Label
@@ -2197,17 +2707,18 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     const es = elState.label;
     const sc = es.scale * animScale;
     const fs = lS * sc;
-    const x = baseX + es.dx;
+    const x = baseX + es.dx + animX;
     const y = textStartY + es.dy + animY;
     c.save();
     c.globalAlpha = 0.88 * animAlpha;
-    c.fillStyle = col;
+    if (animBlur > 0.4) c.filter = `blur(${animBlur.toFixed(1)}px)`;
+    c.fillStyle = getTextFill(c, x, y, fs);
     c.textAlign = al;
     c.textBaseline = "top";
     c.font = `600 ${fs}px Inter, sans-serif`;
-    c.letterSpacing = (fs * 0.22) + "px";
+    c.letterSpacing = (fs * 0.22 + (cs.letterSpacing || 0) * 0.5) + "px";
     applyShadow(c);
-    c.fillText(texts.label, x, y);
+    drawStyledText(c, texts.label, x, y, fs);
     const w = Math.max(120, c.measureText(texts.label).width + fs * 0.5);
     c.letterSpacing = "0px";
     c.restore();
@@ -2220,22 +2731,28 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     const es = elState.title;
     const sc = es.scale * animScale;
     const fs = tS * sc;
-    const x = baseX + es.dx;
+    const x = baseX + es.dx + animX;
     let y = titleBaseY + es.dy + animY;
     c.save();
     c.globalAlpha = animAlpha;
-    c.fillStyle = col;
+    if (animBlur > 0.4) c.filter = `blur(${animBlur.toFixed(1)}px)`;
+    if (animScaleY !== 1) {
+      c.translate(x, y); c.scale(1, animScaleY); c.translate(-x, -y);
+    }
     c.textAlign = al;
     c.textBaseline = "top";
     c.font = getFontStr(titleW, fs, fObj.name, fObj.fb, cs.italic);
+    c.letterSpacing = (cs.letterSpacing || 0) + "px";
     applyShadow(c);
     const tLines = wrapLines(c, texts.title, maxW);
+    c.fillStyle = getTextFill(c, x, y, tLines.length * fs * 1.15);
     let maxLW = 120;
     tLines.forEach(l => {
-      c.fillText(l, x, y);
+      drawStyledText(c, l, x, y, fs);
       maxLW = Math.max(maxLW, c.measureText(l).width);
       y += fs * 1.15;
     });
+    c.letterSpacing = "0px";
     c.restore();
     const h = Math.max(fs * 1.2, tLines.length * fs * 1.15);
     boxes.title = { x: measureBoxX(x, maxLW) - 16, y: titleBaseY + es.dy + animY - 10, w: maxLW + 32, h: h + 20, cx: x, cy: titleBaseY + es.dy + animY + h / 2 };
@@ -2247,24 +2764,38 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     const es = elState.body;
     const sc = es.scale * animScale;
     const fs = bS * sc;
-    const x = baseX + es.dx;
+    const x = baseX + es.dx + animX;
     let y = bodyBaseY + es.dy + animY;
     c.save();
     c.globalAlpha = animAlpha;
-    c.fillStyle = col;
+    if (animBlur > 0.4) c.filter = `blur(${animBlur.toFixed(1)}px)`;
+    if (animScaleY !== 1) {
+      c.translate(x, y); c.scale(1, animScaleY); c.translate(-x, -y);
+    }
     c.textAlign = al;
     c.textBaseline = "top";
     c.font = getFontStr(bodyW, fs, fObj.name, fObj.fb, cs.italic);
+    c.letterSpacing = ((cs.letterSpacing || 0) * 0.7) + "px";
     applyShadow(c);
     const bLines = isMotion && st.mAnim === "typewriter" ? wrapLines(c, bodyRenderText, maxW) : wrapLines(c, texts.body, maxW);
+    c.fillStyle = getTextFill(c, x, y, bLines.length * fs * lhRatio);
     let maxLW = 160;
-    bLines.forEach(l => {
+    bLines.forEach((l, lIdx) => {
       if (l) {
-        c.fillText(l, x, y);
+        if (isMotion && st.mAnim === "stagger") {
+          const lp = Math.max(0, Math.min(1, (loopT * speed - lIdx * 0.22) / 0.55));
+          c.save();
+          c.globalAlpha = animAlpha * lp;
+          drawStyledText(c, l, x, y + (1 - lp) * 28, fs);
+          c.restore();
+        } else {
+          drawStyledText(c, l, x, y, fs);
+        }
         maxLW = Math.max(maxLW, c.measureText(l).width);
       }
-      y += l ? fs * 1.42 : fs * 0.7;
+      y += l ? fs * lhRatio : fs * 0.7;
     });
+    c.letterSpacing = "0px";
     c.restore();
     const h = Math.max(fs * 1.5, y - (bodyBaseY + es.dy + animY));
     boxes.body = { x: measureBoxX(x, maxLW) - 16, y: bodyBaseY + es.dy + animY - 10, w: maxLW + 32, h: h + 20, cx: x, cy: bodyBaseY + es.dy + animY + h / 2 };
@@ -2319,6 +2850,25 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     }
     c.restore();
   }
+
+  // Overlay Scene Transitions (fade_black, fade_white, curtain)
+  if (isMotion && st.mTrans && transP < 1) {
+    if (st.mTrans === "fade_black" || st.mTrans === "fade_white") {
+      c.save();
+      c.globalAlpha = 1 - transP;
+      c.fillStyle = st.mTrans === "fade_white" ? "#ffffff" : "#000000";
+      c.fillRect(0, 0, W, H);
+      c.restore();
+    } else if (st.mTrans === "curtain") {
+      const cw = (W / 2) * (1 - Math.pow(transP, 1.4));
+      c.save();
+      c.fillStyle = "#140c0a";
+      c.fillRect(0, 0, cw, H);
+      c.fillRect(W - cw, 0, cw, H);
+      c.restore();
+    }
+  }
+  c.restore();
 }
 
 let rafId = 0;
@@ -2555,7 +3105,7 @@ async function exportVideo() {
   if (typeof MediaRecorder === "undefined") { showToast("Video recording is not supported in this browser."); return; }
 
   btn.disabled = true; $("#dlGif").disabled = true;
-  status.textContent = "Recording 5-second video…";
+  status.textContent = `Recording ${st.mDur || 5}-second video…`;
 
   const cv = $("#cv"), { W, H } = getCanvasDims();
   cv.width = W; cv.height = H;
@@ -2585,7 +3135,7 @@ async function exportVideo() {
   const done = new Promise(resolve => { recorder.onstop = resolve; });
 
   exporting = true;
-  const recStart = performance.now(), durationMs = 5000;
+  const recStart = performance.now(), durationMs = (st.mDur || 5) * 1000;
   recorder.start(100);
 
   const recLoop = now => {
@@ -2708,7 +3258,7 @@ async function exportGIF() {
   const smallCv = document.createElement("canvas"); smallCv.width = gifW; smallCv.height = gifH;
   const smallCtx = smallCv.getContext("2d", { willReadFrequently: true });
 
-  const frameCount = 24, durationSec = 3.0, frames = [];
+  const durationSec = Math.min(5, st.mDur || 3), frameCount = Math.round(durationSec * 8), frames = [];
   exporting = true;
   for (let i = 0; i < frameCount; i++) {
     renderFrame(srcCtx, W, H, (i / frameCount) * durationSec, true);
@@ -2833,6 +3383,16 @@ function syncAllControlsFromState() {
   mark($("#al"), cs.align);
   $("#tcc").value = cs.color; mark($("#tc"), cs.color);
   $("#sz").value = cs.size; $("#szV").textContent = cs.size + "%";
+  $("#ls").value = cs.letterSpacing || 0; $("#lsV").textContent = (cs.letterSpacing || 0) + "px";
+  $("#lh").value = cs.lineHeight || 142; $("#lhV").textContent = ((cs.lineHeight || 142) / 100).toFixed(2);
+  $("#btnTextGrad").setAttribute("aria-pressed", String(!!cs.textGrad));
+  $("#btnOutline").setAttribute("aria-pressed", String(!!cs.textOutline));
+  $("#tg1").value = cs.textGradC1 || "#fde68a"; $("#tg2").value = cs.textGradC2 || "#f2603a";
+  $("#outCol").value = cs.textOutlineCol || "#2b1a13";
+  $("#textGradRow").hidden = !cs.textGrad; $("#textOutRow").hidden = !cs.textOutline;
+  $("#textFxBox").hidden = !cs.textGrad && !cs.textOutline;
+  mark($("#photoShapeRow"), cs.photo.shape || "circle");
+  $("#photoFilter").value = cs.photo.filter || "none";
   markSw();
   syncCardTextInputs();
   if (window.updateStickerButtons) updateStickerButtons();
@@ -3180,7 +3740,11 @@ function init() {
     blush:    { bg: { t: "g", c: ["#ff9a9e", "#fad0c4"], a: 135 }, key: "g2", font: "Great Vibes", color: "#2b1a13", border: { style: "botanical", color: "#2b1a13", opacity: 45, width: 3, radius: 32, pad: 44 }, shadow: false, backdrop: true },
     deco:     { bg: { ...PN[16], t: "p" }, key: "p16", font: "Cinzel", color: "#fdf3ea", border: { style: "artdeco", color: "#d4af37", opacity: 85, width: 4, radius: 0, pad: 42 }, shadow: true, backdrop: true },
     terrazzo: { bg: { ...PN[17], t: "p" }, key: "p17", font: "Fraunces", color: "#2b1a13", border: { style: "solid", color: "#e07a5f", opacity: 60, width: 5, radius: 28, pad: 44 }, shadow: false, backdrop: true },
-    neon:     { bg: { t: "g", c: ["#2b1055", "#7597de"], a: 135 }, key: "g9", font: "Bebas Neue", color: "#ffffff", border: { style: "neon", color: "#38ef7d", opacity: 90, width: 5, radius: 24, pad: 44 }, shadow: true, backdrop: false }
+    neon:     { bg: { t: "g", c: ["#2b1055", "#7597de"], a: 135 }, key: "g9", font: "Bebas Neue", color: "#ffffff", border: { style: "neon", color: "#38ef7d", opacity: 90, width: 5, radius: 24, pad: 44 }, shadow: true, backdrop: false },
+    sunset:   { bg: { t: "g", c: ["#ff5f6d", "#ffc371"], a: 135 }, key: "g10", font: "Poppins", color: "#ffffff", border: { style: "double", color: "#ffffff", opacity: 65, width: 4, radius: 32, pad: 42 }, shadow: true, backdrop: false },
+    sage:     { bg: { ...PN[25], t: "p" }, key: "p25", font: "Cormorant Garamond", color: "#ffffff", border: { style: "botanical", color: "#a7f3d0", opacity: 75, width: 3, radius: 28, pad: 44 }, shadow: false, backdrop: true },
+    aurora:   { bg: { ...PN[33], t: "p" }, key: "p33", font: "Space Grotesk", color: "#fef08a", border: { style: "gradient_glow", color: "#38bdf8", opacity: 80, width: 5, radius: 24, pad: 44 }, shadow: true, backdrop: false },
+    royal:    { bg: { ...PN[10], t: "p" }, key: "p10", font: "Cinzel Decorative", color: "#fde68a", border: { style: "ornate", color: "#fbbf24", opacity: 85, width: 4, radius: 18, pad: 44 }, shadow: true, backdrop: true }
   };
   $("#quickThemes").onclick = e => {
     const b = e.target.closest("button[data-preset]");
@@ -3251,7 +3815,61 @@ function init() {
     mark($("#photoMode"), cs.photo.mode);
     redraw();
   };
+  $("#photoShapeRow").onclick = e => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    cs.photo.shape = b.dataset.v;
+    mark($("#photoShapeRow"), cs.photo.shape);
+    redraw();
+  };
+  $("#photoFilter").onchange = e => { cs.photo.filter = e.target.value; redraw(); };
   $("#photoOp").oninput = e => { cs.photo.opacity = +e.target.value; $("#photoOpV").textContent = cs.photo.opacity + "%"; redraw(); };
+
+  // My Saved Styles (localStorage)
+  function getSavedStyles() {
+    try { return JSON.parse(localStorage.getItem("wc-saved-styles") || "[]"); } catch (_) { return []; }
+  }
+  function renderSavedStyles() {
+    const box = $("#savedStylesList");
+    const list = getSavedStyles();
+    if (!list.length) {
+      box.innerHTML = '<span class="hint" style="margin:0">No saved styles yet — customize &amp; tap Save Current!</span>';
+      return;
+    }
+    box.innerHTML = list.map((s, idx) => `<button type="button" data-idx="${idx}">${s.name}</button>`).join("");
+  }
+  $("#saveStyleBtn").onclick = () => {
+    const list = getSavedStyles();
+    const label = `${cs.font.split(" ")[0]} · ${cs.bg?.k || cs.border.style}`;
+    list.unshift({
+      name: label,
+      data: {
+        bg: cs.bg, key: cs.key, pat: { ...cs.pat }, border: { ...cs.border },
+        font: cs.font, bold: cs.bold, italic: cs.italic, color: cs.color,
+        letterSpacing: cs.letterSpacing, lineHeight: cs.lineHeight,
+        textShadow: cs.textShadow, textBackdrop: cs.textBackdrop,
+        textGrad: cs.textGrad, textGradC1: cs.textGradC1, textGradC2: cs.textGradC2,
+        textOutline: cs.textOutline, textOutlineCol: cs.textOutlineCol
+      }
+    });
+    if (list.length > 8) list.pop();
+    try { localStorage.setItem("wc-saved-styles", JSON.stringify(list)); } catch (_) {}
+    renderSavedStyles();
+    showToast("Saved style to My Saved Styles!");
+  };
+  $("#savedStylesList").onclick = e => {
+    const b = e.target.closest("button[data-idx]");
+    if (!b) return;
+    const item = getSavedStyles()[+b.dataset.idx];
+    if (!item) return;
+    Object.assign(cs, item.data);
+    selectFont(cs.font, false);
+    syncAllControlsFromState();
+    pushHistory();
+    redraw();
+    showToast("Applied saved style!");
+  };
+  renderSavedStyles();
 
   // Border
   $("#bStyle").onchange = e => {
@@ -3285,11 +3903,35 @@ function init() {
   }
   $("#ty").onclick = e => { const b = e.target.closest("button[data-v]"); if (b) selectFont(b.dataset.v); };
   $("#fontSelect").onchange = e => selectFont(e.target.value);
+  $("#fontSearch").oninput = e => {
+    const q = e.target.value.trim().toLowerCase();
+    $("#fontSelect").innerHTML = Object.entries(FONT_GROUPS).map(([grp, list]) => {
+      const filtered = list.filter(f => !q || f.name.toLowerCase().includes(q) || grp.toLowerCase().includes(q));
+      if (!filtered.length) return "";
+      return `<optgroup label="${grp}">${filtered.map(f => `<option value="${f.name}" style="font-family:'${f.name}',${f.fb}">${f.name}</option>`).join("")}</optgroup>`;
+    }).join("");
+    if (ALL_FONTS_MAP[cs.font]) $("#fontSelect").value = cs.font;
+  };
 
   $("#btnBold").onclick = e => { cs.bold = !cs.bold; e.currentTarget.setAttribute("aria-pressed", String(cs.bold)); pushHistory(); redraw(); };
   $("#btnItalic").onclick = e => { cs.italic = !cs.italic; e.currentTarget.setAttribute("aria-pressed", String(cs.italic)); pushHistory(); redraw(); };
   $("#btnShadow").onclick = e => { cs.textShadow = !cs.textShadow; e.currentTarget.setAttribute("aria-pressed", String(cs.textShadow)); pushHistory(); redraw(); };
   $("#btnBackdrop").onclick = e => { cs.textBackdrop = !cs.textBackdrop; e.currentTarget.setAttribute("aria-pressed", String(cs.textBackdrop)); pushHistory(); redraw(); };
+  $("#btnTextGrad").onclick = e => {
+    cs.textGrad = !cs.textGrad; e.currentTarget.setAttribute("aria-pressed", String(cs.textGrad));
+    $("#textGradRow").hidden = !cs.textGrad; $("#textFxBox").hidden = !cs.textGrad && !cs.textOutline;
+    pushHistory(); redraw();
+  };
+  $("#btnOutline").onclick = e => {
+    cs.textOutline = !cs.textOutline; e.currentTarget.setAttribute("aria-pressed", String(cs.textOutline));
+    $("#textOutRow").hidden = !cs.textOutline; $("#textFxBox").hidden = !cs.textGrad && !cs.textOutline;
+    pushHistory(); redraw();
+  };
+  $("#tg1").oninput = e => { cs.textGradC1 = e.target.value; pushHistory(); redraw(); };
+  $("#tg2").oninput = e => { cs.textGradC2 = e.target.value; pushHistory(); redraw(); };
+  $("#outCol").oninput = e => { cs.textOutlineCol = e.target.value; pushHistory(); redraw(); };
+  $("#ls").oninput = e => { cs.letterSpacing = +e.target.value; $("#lsV").textContent = cs.letterSpacing + "px"; pushHistory(); redraw(); };
+  $("#lh").oninput = e => { cs.lineHeight = +e.target.value; $("#lhV").textContent = (cs.lineHeight / 100).toFixed(2); pushHistory(); redraw(); };
 
   $("#al").innerHTML = Object.keys(AL).map(k =>
     `<button data-v="${k}" aria-label="Align ${k}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="${AL[k]}"/></svg></button>`
@@ -3308,8 +3950,20 @@ function init() {
   $("#sz").oninput = e => { cs.size = +e.target.value; $("#szV").textContent = cs.size + "%"; pushHistory(); redraw(); };
 
   // Motion & Audio
+  $("#mTrans").onchange = e => { st.mTrans = e.target.value; animStart = performance.now(); scheduleSaveDraft(); redraw(); };
   $("#mAnim").onchange = e => { st.mAnim = e.target.value; animStart = performance.now(); scheduleSaveDraft(); redraw(); };
   $("#mEffect").onchange = e => { st.mEffect = e.target.value; scheduleSaveDraft(); redraw(); };
+  $("#mSpeed").oninput = e => { st.mSpeed = +e.target.value; $("#mSpeedV").textContent = (st.mSpeed / 100).toFixed(1) + "x"; scheduleSaveDraft(); redraw(); };
+  $("#mIntensity").oninput = e => { st.mIntensity = +e.target.value; $("#mIntensityV").textContent = st.mIntensity + "%"; scheduleSaveDraft(); redraw(); };
+  $("#mDurSeg").onclick = e => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    st.mDur = +b.dataset.v;
+    mark($("#mDurSeg"), st.mDur);
+    animStart = performance.now();
+    scheduleSaveDraft();
+    redraw();
+  };
   $("#mTrack").onchange = e => { st.mTrack = e.target.value; if (st.musicOn && !st.customAudioBuffer) startMusic(); };
   $("#btnMusic").onclick = () => { st.musicOn ? stopMusic() : startMusic(); };
   $("#mVol").oninput = e => {
@@ -3360,6 +4014,21 @@ function init() {
   // Export & Share
   $("#dlPng").onclick = exportPNG;
   $("#shareBtn").onclick = shareCardOrWish;
+  $("#copyImgBtn").onclick = async () => {
+    const cv = $("#cv"), { W, H } = getCanvasDims();
+    cv.width = W; cv.height = H;
+    exporting = true; renderFrame(cv.getContext("2d"), W, H, 0, true);
+    const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+    exporting = false; redraw();
+    if (blob && navigator.clipboard && typeof ClipboardItem !== "undefined") {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        showToast("Card image copied to clipboard!");
+        return;
+      } catch (_) {}
+    }
+    showToast("Clipboard image copy not supported here — use Download PNG.");
+  };
   $("#dlVideo").onclick = exportVideo;
   $("#dlGif").onclick = exportGIF;
 
@@ -3369,8 +4038,12 @@ function init() {
   mark(pl, st.plat);
   mark($("#fmt"), st.fmt);
   mark($("#mRatio"), st.mRatio);
+  $("#mTrans").value = st.mTrans || "none";
   $("#mAnim").value = st.mAnim;
   $("#mEffect").value = st.mEffect;
+  $("#mSpeed").value = st.mSpeed || 100; $("#mSpeedV").textContent = ((st.mSpeed || 100) / 100).toFixed(1) + "x";
+  $("#mIntensity").value = st.mIntensity || 100; $("#mIntensityV").textContent = (st.mIntensity || 100) + "%";
+  mark($("#mDurSeg"), st.mDur || 5);
 
   if (restored) {
     if (!cs.bg) cs.bg = { ...PN[4], t: "p" };
