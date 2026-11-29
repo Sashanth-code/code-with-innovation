@@ -52,7 +52,28 @@ button{cursor:pointer}
 .sec-nav{display:flex;gap:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:5px;max-width:560px;margin:0 auto 22px}
 .sec-nav button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;color:var(--mute);transition:all .18s;display:flex;align-items:center;justify-content:center;gap:7px}
 .sec-nav button[aria-selected=true]{background:linear-gradient(135deg,#f2603a,#ff9a4d);color:#fff;box-shadow:0 6px 16px -6px rgba(242,96,58,.5)}
-#invCv{max-width:100%;max-height:min(680px,76vh);width:auto;height:auto;border-radius:12px;box-shadow:0 16px 40px -14px rgba(0,0,0,.45);display:block}
+#invCv{max-width:100%;max-height:min(680px,76vh);width:auto;height:auto;border-radius:12px;box-shadow:0 16px 40px -14px rgba(0,0,0,.45);touch-action:none;display:block}
+#invInlineEditor{
+  position:absolute;z-index:20;display:none;background:rgba(20,14,12,.9);color:#fff;
+  border:2px solid var(--coral);border-radius:12px;padding:10px 12px;
+  font:500 15px/1.4 "DM Sans",sans-serif;text-align:center;resize:none;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);min-width:180px;max-width:92%;
+}
+.inv-font-targets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.inv-font-target{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;text-align:left;transition:all .15s;display:flex;flex-direction:column;gap:2px;min-width:0}
+.inv-font-target small{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:600}
+.inv-font-target span{font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.inv-font-target[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 2px rgba(242,96,58,.18)}
+.inv-font-list{max-height:270px;overflow-y:auto;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.inv-font-cat{font:700 10.5px "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:6px 8px 2px;margin-top:2px}
+.inv-font-cat:first-child{margin-top:0;padding-top:2px}
+.inv-font-opt{border:1.5px solid transparent;background:transparent;border-radius:10px;padding:7px 10px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;transition:all .12s;color:var(--ink)}
+.inv-font-opt:hover{background:var(--soft)}
+.inv-font-opt[aria-pressed=true]{background:var(--chip);color:var(--chipink);border-color:var(--chip)}
+.inv-font-opt .fn-sample{font-size:18px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv-font-opt .fn-tag{font:500 10.5px "DM Sans",sans-serif;opacity:.65;flex:none}
+.footer-founders{margin-top:6px;font-size:13.5px;color:var(--ink);opacity:.88}
+.footer-founders strong{color:var(--coral);font-weight:700}
 .inv-tpls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 .inv-tpl{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:9px 10px;text-align:left;font-size:12.5px;font-weight:600;transition:all .15s;display:flex;align-items:center;gap:7px}
 .inv-tpl:hover{border-color:var(--coral)}
@@ -366,7 +387,7 @@ footer{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,32px) 44px;tex
     </div>
     <div class="feat">
       <div><i>✍️</i><p style="margin:0"><b>Write &amp; Blend Tones</b><span>Combine multiple tones like Funny + Heartfelt with inside jokes and milestones.</span></p></div>
-      <div><i>🎨</i><p style="margin:0"><b>Style with Cursor Control</b><span>34 customizable patterns, 52 font families, 10 scene transitions, 17 text motions, photo filters, and Undo/Redo on canvas.</span></p></div>
+      <div><i>🎨</i><p style="margin:0"><b>Style with Cursor Control</b><span>56 customizable patterns, 52 font families, 10 scene transitions, 17 text motions, photo filters, and Undo/Redo on canvas.</span></p></div>
       <div><i>🎬</i><p style="margin:0"><b>Animate &amp; Share Anywhere</b><span>Export crisp PNG, MP4/WebM video with music, or dithered GIF—or share in one tap on mobile.</span></p></div>
     </div>
   </div>
@@ -564,7 +585,7 @@ We met at the chess club</textarea>
             <div class="sws" id="gr"></div>
             <h5>Pastels</h5>
             <div class="sws" id="pa"></div>
-            <h5>Patterns (34 Styles)</h5>
+            <h5>Patterns (56 Styles)</h5>
             <div class="sws" id="pn"></div>
 
             <div class="sub-box" id="patCustom" hidden>
@@ -673,12 +694,23 @@ We met at the chess club</textarea>
                 <div class="seg" id="al"></div>
               </div>
               <div>
-                <h5>Text color</h5>
+                <h5>All text color</h5>
                 <div class="seg" id="tc">
                   <button data-v="#2b1a13" aria-label="Dark text">☀</button>
                   <button data-v="#ffffff" aria-label="Light text">☾</button>
                   <input type="color" id="tcc" value="#ffffff" aria-label="Custom text color">
                 </div>
+              </div>
+            </div>
+            <div class="sub-box" style="margin-top:10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                <h5 style="margin:0">Individual Text Colors</h5>
+                <button type="button" class="btn soft" id="syncWishCols" style="padding:3px 9px;font-size:11px">Reset All</button>
+              </div>
+              <div class="own">
+                <label>Label <input type="color" id="colLabel" value="#ffffff"></label>
+                <label>Title <input type="color" id="colTitle" value="#ffffff"></label>
+                <label>Message <input type="color" id="colBody" value="#ffffff"></label>
               </div>
             </div>
             <label class="rg" style="margin-top:12px">Text size <input type="range" id="sz" min="65" max="140" value="100"><span class="val" id="szV">100%</span></label>
@@ -815,7 +847,7 @@ We met at the chess club</textarea>
   <!-- Left Panel: Event Details & Templates -->
   <aside class="panel">
     <h1>Invite with <em>grace.</em></h1>
-    <p class="lead">Craft print-ready &amp; mobile invitations with paired typography, monogram crests, scannable RSVP QR codes, and calendar files.</p>
+    <p class="lead">Craft print-ready &amp; mobile invitations with paired typography, monogram crests, custom text colors, and calendar files.</p>
 
     <label style="margin-top:0">1-Click Event Templates</label>
     <div class="inv-tpls" id="invTemplates">
@@ -860,15 +892,6 @@ We met at the chess club</textarea>
     <label for="invRsvp">RSVP Contact &amp; Deadline</label>
     <input id="invRsvp" class="in" value="RSVP by Dec 10 · rsvp@aaravmeera.com · +91 98765 43210" autocomplete="off">
 
-    <div class="sub-box" style="margin-top:14px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <b style="font-size:13.5px">Scannable RSVP / Map QR</b>
-        <input type="checkbox" id="invQrOn" checked aria-label="Show QR code on invitation">
-      </div>
-      <input id="invQrUrl" class="in" style="margin-top:8px;padding:8px 10px;font-size:12.5px" value="https://maps.google.com/?q=Taj+West+End+Bengaluru" placeholder="Paste RSVP form or Google Maps link">
-      <input id="invQrLabel" class="in" style="margin-top:6px;padding:7px 10px;font-size:12px" value="SCAN TO RSVP &amp; DIRECTIONS" placeholder="QR caption">
-    </div>
-
     <button id="invIcsBtn" type="button" class="go" style="margin-top:16px">📅 Download Calendar Invite (.ics)</button>
   </aside>
 
@@ -877,7 +900,7 @@ We met at the chess club</textarea>
     <div class="mh">
       <div>
         <h2>Invitation Studio</h2>
-        <p class="mute">Customize layout, paired fonts, patterns, borders, paper texture &amp; QR.</p>
+        <p class="mute">Customize layout, paired fonts, text colors, 56 patterns, borders &amp; paper texture.</p>
       </div>
       <div class="dl-group">
         <button class="btn soft" id="invShareBtn" type="button">📤 Share</button>
@@ -890,12 +913,19 @@ We met at the chess club</textarea>
     <div class="maker">
       <!-- Stage -->
       <div class="stage-col">
-        <div class="stage">
-          <canvas id="invCv" width="1080" height="1512" role="img" aria-label="Interactive event invitation preview"></canvas>
+        <div class="stage" id="invStageBox">
+          <div class="cv-wrap" id="invCvWrap">
+            <canvas id="invCv" width="1080" height="1512" role="img" aria-label="Interactive event invitation preview"></canvas>
+            <textarea id="invInlineEditor" rows="3" aria-label="Edit invitation text directly on canvas"></textarea>
+          </div>
         </div>
         <div class="stage-bar">
-          <span class="hint-inline">✨ High-resolution print &amp; mobile ready</span>
+          <span class="hint-inline">🖱️ Drag to move · Corner handle to resize · Double-click to edit</span>
           <div class="stage-actions">
+            <label style="display:inline-flex;align-items:center;gap:5px;margin:0 4px;font-weight:500;font-size:12px;cursor:pointer">
+              <input type="checkbox" id="invShowGuides" checked> Guides
+            </label>
+            <button class="btn soft" id="invResetPosBtn" type="button" style="padding:6px 10px;font-size:12px">Reset Pos</button>
             <button class="btn soft" id="invResetBtn" type="button" style="padding:6px 12px;font-size:12px">Reset Design</button>
           </div>
         </div>
@@ -967,7 +997,7 @@ We met at the chess club</textarea>
           <div class="sws" id="invGr"></div>
           <h5>Pastels</h5>
           <div class="sws" id="invPa"></div>
-          <h5>Patterns (34 Styles)</h5>
+          <h5>Patterns (56 Styles)</h5>
           <div class="sws" id="invPn"></div>
 
           <div class="sub-box" id="invPatCustom" hidden>
@@ -1031,17 +1061,40 @@ We met at the chess club</textarea>
         <!-- INV TAB 4: Paired Typography & Colors -->
         <div class="tab-pane inv-pane" data-ipane="font" role="tabpanel" hidden>
           <h4>Paired Typography &amp; Colors</h4>
-          <label for="invHFont" style="margin-top:0;font-size:12.5px">Heading Font (52 Families)</label>
-          <select id="invHFont" class="in" style="padding:8px 12px;font-size:13.5px"></select>
+          <div class="inv-font-targets" id="invFontTargets" role="group" aria-label="Choose which font to change">
+            <button type="button" class="inv-font-target" data-ftarget="hFont" aria-pressed="true">
+              <small>Heading Font</small>
+              <span id="invHFontPreview">Playfair Display</span>
+            </button>
+            <button type="button" class="inv-font-target" data-ftarget="bFont" aria-pressed="false">
+              <small>Details / Body</small>
+              <span id="invBFontPreview">Lora</span>
+            </button>
+          </div>
+          <input id="invFontSearch" class="in" placeholder="Search 52 fonts (e.g. script, serif, modern)…" style="padding:7px 10px;font-size:12.5px;margin-bottom:8px" aria-label="Search invitation fonts">
+          <div class="inv-font-list" id="invFontList" role="listbox" aria-label="Visual font selector"></div>
 
-          <label for="invBFont" style="margin-top:10px;font-size:12.5px">Details / Body Font (52 Families)</label>
-          <select id="invBFont" class="in" style="padding:8px 12px;font-size:13.5px"></select>
-
-          <h5>Color Palette</h5>
-          <div class="own">
-            <label>Heading <input type="color" id="invHCol" value="#2b1a13"></label>
-            <label>Body <input type="color" id="invTCol" value="#4a372e"></label>
-            <label>Accent <input type="color" id="invACol" value="#b45309"></label>
+          <h5>All Text Colors</h5>
+          <div class="seg" id="invAllColSeg" style="margin-bottom:8px">
+            <button type="button" data-v="#2b1a13">☀ All Dark</button>
+            <button type="button" data-v="#ffffff">☾ All Light</button>
+            <label style="display:inline-flex;align-items:center;gap:6px;margin:0;font-size:12px;font-weight:500">All <input type="color" id="invAllCol" value="#2b1a13" aria-label="Apply color to all invitation text"></label>
+          </div>
+          <div class="sub-box" style="margin-top:6px">
+            <div class="own" style="gap:8px 12px">
+              <label>Crest <input type="color" id="invColCrest" value="#b45309"></label>
+              <label>Eyebrow <input type="color" id="invColEyebrow" value="#b45309"></label>
+              <label>Title <input type="color" id="invColTitle" value="#2b1a13"></label>
+              <label>Subtitle <input type="color" id="invColSub" value="#4a372e"></label>
+              <label>Date <input type="color" id="invColDate" value="#2b1a13"></label>
+              <label>Time <input type="color" id="invColTime" value="#b45309"></label>
+              <label>Venue <input type="color" id="invColVenue" value="#2b1a13"></label>
+              <label>Address <input type="color" id="invColAddr" value="#4a372e"></label>
+              <label>Schedule <input type="color" id="invColSched" value="#4a372e"></label>
+              <label>Dress <input type="color" id="invColDress" value="#b45309"></label>
+              <label>Host <input type="color" id="invColHost" value="#2b1a13"></label>
+              <label>RSVP <input type="color" id="invColRsvp" value="#4a372e"></label>
+            </div>
           </div>
 
           <label class="rg" style="margin-top:12px">Scale <input type="range" id="invSize" min="75" max="125" value="100"><span class="val" id="invSizeV">100%</span></label>
@@ -1056,6 +1109,7 @@ We met at the chess club</textarea>
 <footer>
   <img class="footer-emblem wc-logo-img" src="" alt="Wishcraft logo">
   <div>Wishcraft · Greeting card, wish &amp; video/GIF generator</div>
+  <div class="footer-founders">Founded by <strong>Sashanth &amp; Chandhruraja</strong></div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1383,7 +1437,29 @@ const PN = [
   { base: "#31102f", fg: "#f9a8d4", k: "spiral", name: "Swirl Galaxies" },
   { base: "#451a03", fg: "#fbbf24", k: "paisley", name: "Paisley Motifs" },
   { base: "#fffbeb", fg: "#f43f5e", k: "streamers", name: "Party Streamers" },
-  { base: "#0f172a", fg: "#fef08a", k: "stars_moon", name: "Moons & Stars" }
+  { base: "#0f172a", fg: "#fef08a", k: "stars_moon", name: "Moons & Stars" },
+  { base: "#fdf2f8", fg: "#f472b6", k: "lattice", name: "Diamond Lattice" },
+  { base: "#1e1b4b", fg: "#818cf8", k: "trellis", name: "Moroccan Trellis" },
+  { base: "#ecfeff", fg: "#06b6d4", k: "pinstripe", name: "Vertical Pinstripes" },
+  { base: "#fefce8", fg: "#eab308", k: "horiz_stripes", name: "Horizontal Stripes" },
+  { base: "#f0fdf4", fg: "#22c55e", k: "pluses", name: "Swiss Plus" },
+  { base: "#18181b", fg: "#f43f5e", k: "crosses", name: "Diagonal Crosses" },
+  { base: "#fff1f2", fg: "#fb7185", k: "scallop_fill", name: "Filled Scallops" },
+  { base: "#0f172a", fg: "#fbbf24", k: "rings_gold", name: "Interlocking Rings" },
+  { base: "#172554", fg: "#93c5fd", k: "stars_4pt", name: "Four-Point Stars" },
+  { base: "#ecfdf5", fg: "#10b981", k: "bamboo", name: "Bamboo Stalks" },
+  { base: "#fef3c7", fg: "#d97706", k: "basket", name: "Woven Basket" },
+  { base: "#f8fafc", fg: "#64748b", k: "halftone", name: "Halftone Dots" },
+  { base: "#e0f2fe", fg: "#ffffff", k: "clouds", name: "Soft Clouds" },
+  { base: "#450a0a", fg: "#fbbf24", k: "lanterns", name: "Festive Lanterns" },
+  { base: "#312e81", fg: "#fde047", k: "constellation", name: "Constellations" },
+  { base: "#064e3b", fg: "#34d399", k: "feathers", name: "Peacock Feathers" },
+  { base: "#fff7ed", fg: "#fb923c", k: "mosaic", name: "Tile Mosaic" },
+  { base: "#1e293b", fg: "#38bdf8", k: "hex_dots", name: "Hexagon Dots" },
+  { base: "#fdf4ff", fg: "#d946ef", k: "confetti_dots", name: "Festive Dots" },
+  { base: "#022c22", fg: "#fbbf24", k: "art_fans", name: "Art Deco Fans" },
+  { base: "#fef2f2", fg: "#ef4444", k: "hearts_outline", name: "Outline Hearts" },
+  { base: "#09090b", fg: "#a855f7", k: "neon_grid", name: "Neon Perspective" }
 ];
 
 const AL = {
@@ -1434,6 +1510,7 @@ const cs = {
   italic: false,
   align: "center",
   color: "#ffffff",
+  textColors: { label: null, title: null, body: null },
   size: 100,
   letterSpacing: 0,
   lineHeight: 142,
@@ -1466,7 +1543,7 @@ function makeSnapshot() {
     cs: {
       bg: cs.bg, key: cs.key, pat: cs.pat, border: cs.border,
       font: cs.font, bold: cs.bold, italic: cs.italic, align: cs.align,
-      color: cs.color, size: cs.size, letterSpacing: cs.letterSpacing, lineHeight: cs.lineHeight,
+      color: cs.color, textColors: cs.textColors, size: cs.size, letterSpacing: cs.letterSpacing, lineHeight: cs.lineHeight,
       textShadow: cs.textShadow, textBackdrop: cs.textBackdrop,
       textGrad: cs.textGrad, textGradC1: cs.textGradC1, textGradC2: cs.textGradC2,
       textOutline: cs.textOutline, textOutlineCol: cs.textOutlineCol, stickers: cs.stickers
@@ -1541,7 +1618,7 @@ function scheduleSaveDraft() {
         cs: {
           bg: cs.bg, key: cs.key, pat: cs.pat, border: cs.border,
           font: cs.font, bold: cs.bold, italic: cs.italic, align: cs.align,
-          color: cs.color, size: cs.size, letterSpacing: cs.letterSpacing, lineHeight: cs.lineHeight,
+          color: cs.color, textColors: cs.textColors, size: cs.size, letterSpacing: cs.letterSpacing, lineHeight: cs.lineHeight,
           textShadow: cs.textShadow, textBackdrop: cs.textBackdrop,
           textGrad: cs.textGrad, textGradC1: cs.textGradC1, textGradC2: cs.textGradC2,
           textOutline: cs.textOutline, textOutlineCol: cs.textOutlineCol, stickers: cs.stickers
@@ -2410,6 +2487,209 @@ function bgDraw(c, W, H, b, sc, patCfg) {
     for (let y = y0, j = 0; y < y1; y += sp, j++) {
       for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) c.fillText((j + Math.round(x / sp)) % 2 ? "🌙" : "✦", x, y);
     }
+  } else if (b.k === "lattice") {
+    const sp = 72 * u * pSpace;
+    c.lineWidth = Math.max(1.2, 2.6 * u * pScale);
+    for (let i = x0 - H; i < x1 + H; i += sp) {
+      c.beginPath(); c.moveTo(i, y0); c.lineTo(i + (y1 - y0), y1); c.stroke();
+      c.beginPath(); c.moveTo(i, y0); c.lineTo(i - (y1 - y0), y1); c.stroke();
+    }
+  } else if (b.k === "trellis") {
+    const sp = 96 * u * pSpace, r = 34 * u * pScale;
+    c.lineWidth = Math.max(1.2, 3 * u * pScale);
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath();
+        c.moveTo(x, y - r); c.quadraticCurveTo(x + r * 0.55, y - r * 0.55, x + r, y);
+        c.quadraticCurveTo(x + r * 0.55, y + r * 0.55, x, y + r);
+        c.quadraticCurveTo(x - r * 0.55, y + r * 0.55, x - r, y);
+        c.quadraticCurveTo(x - r * 0.55, y - r * 0.55, x, y - r);
+        c.stroke();
+      }
+    }
+  } else if (b.k === "pinstripe") {
+    const sp = 36 * u * pSpace;
+    c.lineWidth = Math.max(1, 5 * u * pScale);
+    for (let x = x0; x < x1; x += sp) { c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke(); }
+  } else if (b.k === "horiz_stripes") {
+    const sp = 44 * u * pSpace;
+    c.lineWidth = Math.max(1.2, 10 * u * pScale);
+    for (let y = y0; y < y1; y += sp) { c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); }
+  } else if (b.k === "pluses") {
+    const sp = 74 * u * pSpace, arm = 12 * u * pScale;
+    c.lineWidth = Math.max(1.5, 4 * u * pScale); c.lineCap = "round";
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath(); c.moveTo(x - arm, y); c.lineTo(x + arm, y); c.moveTo(x, y - arm); c.lineTo(x, y + arm); c.stroke();
+      }
+    }
+  } else if (b.k === "crosses") {
+    const sp = 76 * u * pSpace, arm = 11 * u * pScale;
+    c.lineWidth = Math.max(1.5, 3.8 * u * pScale); c.lineCap = "round";
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath(); c.moveTo(x - arm, y - arm); c.lineTo(x + arm, y + arm); c.moveTo(x + arm, y - arm); c.lineTo(x - arm, y + arm); c.stroke();
+      }
+    }
+  } else if (b.k === "scallop_fill") {
+    const sp = 88 * u * pSpace, r = 42 * u * pScale;
+    for (let y = y0, j = 0; y < y1 + r; y += sp * 0.55, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1 + r; x += sp) {
+        c.save(); c.globalAlpha = pOp * (j % 2 ? 0.35 : 0.65);
+        c.beginPath(); c.arc(x, y, r, 0, Math.PI, false); c.closePath(); c.fill();
+        c.restore();
+      }
+    }
+  } else if (b.k === "rings_gold") {
+    const sp = 92 * u * pSpace, r = 38 * u * pScale;
+    c.lineWidth = Math.max(1.5, 3.2 * u * pScale);
+    for (let y = y0; y < y1 + r; y += sp * 0.72) {
+      for (let x = x0; x < x1 + r; x += sp * 0.72) {
+        c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke();
+      }
+    }
+  } else if (b.k === "stars_4pt") {
+    const sp = 98 * u * pSpace, r = 20 * u * pScale;
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath();
+        c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y);
+        c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y);
+        c.quadraticCurveTo(x, y, x, y - r); c.fill();
+      }
+    }
+  } else if (b.k === "bamboo") {
+    const sp = 82 * u * pSpace, seg = 90 * u * pScale;
+    c.lineWidth = Math.max(2, 6 * u * pScale);
+    for (let x = x0, col = 0; x < x1; x += sp, col++) {
+      for (let y = y0 + (col % 2) * 35 * u; y < y1; y += seg) {
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + seg * 0.85); c.stroke();
+        c.beginPath(); c.ellipse(x + 14 * u * pScale, y + seg * 0.35, 13 * u * pScale, 4.5 * u * pScale, -0.5, 0, Math.PI * 2); c.fill();
+      }
+    }
+  } else if (b.k === "basket") {
+    const sp = 64 * u * pSpace, w = 26 * u * pScale;
+    c.lineWidth = Math.max(1.5, 5 * u * pScale);
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0, i = 0; x < x1; x += sp, i++) {
+        if ((i + j) % 2 === 0) {
+          c.beginPath(); c.moveTo(x, y + w * 0.35); c.lineTo(x + sp * 0.85, y + w * 0.35);
+          c.moveTo(x, y + w * 0.95); c.lineTo(x + sp * 0.85, y + w * 0.95); c.stroke();
+        } else {
+          c.beginPath(); c.moveTo(x + w * 0.35, y); c.lineTo(x + w * 0.35, y + sp * 0.85);
+          c.moveTo(x + w * 0.95, y); c.lineTo(x + w * 0.95, y + sp * 0.85); c.stroke();
+        }
+      }
+    }
+  } else if (b.k === "halftone") {
+    const sp = 48 * u * pSpace;
+    for (let y = y0; y < y1; y += sp) {
+      const f = Math.max(0.15, Math.min(1, (y + pad) / (H + pad * 2)));
+      const rad = Math.max(1, 13 * u * pScale * f);
+      for (let x = x0; x < x1; x += sp) {
+        c.beginPath(); c.arc(x, y, rad, 0, Math.PI * 2); c.fill();
+      }
+    }
+  } else if (b.k === "clouds") {
+    const sp = 148 * u * pSpace, r = 24 * u * pScale;
+    for (let y = y0, j = 0; y < y1; y += sp * 0.8, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath();
+        c.arc(x - r * 0.8, y, r * 0.72, 0, Math.PI * 2);
+        c.arc(x, y - r * 0.42, r * 0.9, 0, Math.PI * 2);
+        c.arc(x + r * 0.85, y, r * 0.7, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+  } else if (b.k === "lanterns") {
+    const sp = 132 * u * pSpace, r = 22 * u * pScale;
+    c.lineWidth = Math.max(1.2, 2.5 * u * pScale);
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath(); c.ellipse(x, y, r * 0.75, r, 0, 0, Math.PI * 2); c.stroke();
+        c.beginPath(); c.moveTo(x, y - r * 1.45); c.lineTo(x, y - r); c.moveTo(x, y + r); c.lineTo(x, y + r * 1.45); c.stroke();
+      }
+    }
+  } else if (b.k === "constellation") {
+    const pts = [];
+    const n = Math.round(38 / pSpace) + 12;
+    for (let i = 0; i < n; i++) pts.push([rnd() * W, rnd() * H]);
+    c.lineWidth = Math.max(1, 2 * u * pScale);
+    for (let i = 0; i < pts.length; i++) {
+      c.beginPath(); c.arc(pts[i][0], pts[i][1], 5 * u * pScale, 0, Math.PI * 2); c.fill();
+      for (let j = i + 1; j < pts.length; j++) {
+        if (Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]) < 220 * u * pSpace) {
+          c.save(); c.globalAlpha = pOp * 0.35;
+          c.beginPath(); c.moveTo(pts[i][0], pts[i][1]); c.lineTo(pts[j][0], pts[j][1]); c.stroke();
+          c.restore();
+        }
+      }
+    }
+  } else if (b.k === "feathers") {
+    const sp = 112 * u * pSpace, sz = 32 * u * pScale;
+    c.lineWidth = Math.max(1.2, 2.6 * u * pScale);
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath(); c.ellipse(x, y, sz * 0.55, sz, 0, 0, Math.PI * 2); c.stroke();
+        c.beginPath(); c.ellipse(x, y - sz * 0.15, sz * 0.25, sz * 0.45, 0, 0, Math.PI * 2); c.fill();
+      }
+    }
+  } else if (b.k === "mosaic") {
+    const sp = 56 * u * pSpace, sz = 44 * u * pScale;
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0, i = 0; x < x1; x += sp, i++) {
+        c.save(); c.globalAlpha = pOp * (0.2 + ((i * 7 + j * 13) % 5) * 0.16);
+        c.beginPath(); c.roundRect(x, y, sz, sz, 8 * u); c.fill();
+        c.restore();
+      }
+    }
+  } else if (b.k === "hex_dots") {
+    const sp = 78 * u * pSpace, r = 14 * u * pScale;
+    for (let y = y0, j = 0; y < y1; y += sp * 0.86, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) {
+        c.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = k * Math.PI / 3;
+          const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+          if (k === 0) c.moveTo(px, py); else c.lineTo(px, py);
+        }
+        c.closePath(); c.fill();
+      }
+    }
+  } else if (b.k === "confetti_dots") {
+    const cl = [b.fg, "#f59e0b", "#10b981", "#3b82f6", "#fb7185"];
+    const n = Math.round(90 / pSpace) + 18;
+    for (let i = 0; i < n; i++) {
+      c.fillStyle = cl[i % cl.length];
+      c.beginPath(); c.arc(rnd() * W, rnd() * H, (5 + rnd() * 12) * u * pScale, 0, Math.PI * 2); c.fill();
+    }
+  } else if (b.k === "art_fans") {
+    const sp = 110 * u * pSpace, r = 52 * u * pScale;
+    c.lineWidth = Math.max(1.2, 2.6 * u * pScale);
+    for (let y = y0, j = 0; y < y1 + r; y += sp * 0.65, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1 + r; x += sp) {
+        for (let k = 1; k <= 3; k++) {
+          c.beginPath(); c.arc(x, y, r * (k / 3), Math.PI, 0); c.stroke();
+        }
+        for (let k = 1; k <= 5; k++) {
+          const a = Math.PI + (k / 6) * Math.PI;
+          c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); c.stroke();
+        }
+      }
+    }
+  } else if (b.k === "hearts_outline") {
+    const sp = 96 * u * pSpace;
+    c.font = `${34 * u * pScale}px sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+    for (let y = y0, j = 0; y < y1; y += sp, j++) {
+      for (let x = x0 + (j % 2) * sp / 2; x < x1; x += sp) c.fillText("♡", x, y);
+    }
+  } else if (b.k === "neon_grid") {
+    const sp = 74 * u * pSpace;
+    c.lineWidth = Math.max(1.2, 2.5 * u * pScale);
+    c.shadowColor = b.fg; c.shadowBlur = 10 * u;
+    for (let x = x0; x < x1; x += sp) { c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke(); }
+    for (let y = y0; y < y1; y += sp) { c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); }
+    c.shadowBlur = 0;
   }
   c.restore();
 }
@@ -2942,8 +3222,8 @@ function renderFrame(c, W, H, tSec, hideGuides) {
       ctx.shadowOffsetY = 4;
     }
   }
-  function getTextFill(ctx, x, y, h) {
-    if (!cs.textGrad) return col;
+  function getTextFill(ctx, x, y, h, partKey) {
+    if (!cs.textGrad) return (partKey && cs.textColors && cs.textColors[partKey]) || col;
     const grd = ctx.createLinearGradient(x - W * 0.25, y, x + W * 0.25, y + Math.max(40, h));
     grd.addColorStop(0, cs.textGradC1);
     grd.addColorStop(1, cs.textGradC2);
@@ -2971,7 +3251,7 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     c.save();
     c.globalAlpha = 0.88 * animAlpha;
     if (animBlur > 0.4) c.filter = `blur(${animBlur.toFixed(1)}px)`;
-    c.fillStyle = getTextFill(c, x, y, fs);
+    c.fillStyle = getTextFill(c, x, y, fs, "label");
     c.textAlign = al;
     c.textBaseline = "top";
     c.font = `600 ${fs}px Inter, sans-serif`;
@@ -3004,7 +3284,7 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     c.letterSpacing = (cs.letterSpacing || 0) + "px";
     applyShadow(c);
     const tLines = wrapLines(c, texts.title, maxW);
-    c.fillStyle = getTextFill(c, x, y, tLines.length * fs * 1.15);
+    c.fillStyle = getTextFill(c, x, y, tLines.length * fs * 1.15, "title");
     let maxLW = 120;
     tLines.forEach(l => {
       drawStyledText(c, l, x, y, fs);
@@ -3037,7 +3317,7 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     c.letterSpacing = ((cs.letterSpacing || 0) * 0.7) + "px";
     applyShadow(c);
     const bLines = isMotion && st.mAnim === "typewriter" ? wrapLines(c, bodyRenderText, maxW) : wrapLines(c, texts.body, maxW);
-    c.fillStyle = getTextFill(c, x, y, bLines.length * fs * lhRatio);
+    c.fillStyle = getTextFill(c, x, y, bLines.length * fs * lhRatio, "body");
     let maxLW = 160;
     bLines.forEach((l, lIdx) => {
       if (l) {
@@ -3556,6 +3836,7 @@ function setBg(b, key, auto = true, record = true) {
   if (auto) {
     cs.color = lum(b) < 0.55 ? "#ffffff" : "#2b1a13";
     $("#tcc").value = cs.color; mark($("#tc"), cs.color);
+  if ($("#colLabel")) { const _tc = cs.textColors || {}; $("#colLabel").value = _tc.label || cs.color; $("#colTitle").value = _tc.title || cs.color; $("#colBody").value = _tc.body || cs.color; }
     cs.border.color = cs.color; $("#bCol").value = cs.color;
   }
   markSw();
@@ -3641,6 +3922,7 @@ function syncAllControlsFromState() {
   $("#btnBackdrop").setAttribute("aria-pressed", String(cs.textBackdrop));
   mark($("#al"), cs.align);
   $("#tcc").value = cs.color; mark($("#tc"), cs.color);
+  if ($("#colLabel")) { const _tc = cs.textColors || {}; $("#colLabel").value = _tc.label || cs.color; $("#colTitle").value = _tc.title || cs.color; $("#colBody").value = _tc.body || cs.color; }
   $("#sz").value = cs.size; $("#szV").textContent = cs.size + "%";
   $("#ls").value = cs.letterSpacing || 0; $("#lsV").textContent = (cs.letterSpacing || 0) + "px";
   $("#lh").value = cs.lineHeight || 142; $("#lhV").textContent = ((cs.lineHeight || 142) / 100).toFixed(2);
@@ -3968,6 +4250,7 @@ function init() {
     if (Math.max(minW, minD) >= 4.5) {
       cs.color = minW >= minD ? "#ffffff" : "#2b1a13";
       $("#tcc").value = cs.color; mark($("#tc"), cs.color);
+  if ($("#colLabel")) { const _tc = cs.textColors || {}; $("#colLabel").value = _tc.label || cs.color; $("#colTitle").value = _tc.title || cs.color; $("#colBody").value = _tc.body || cs.color; }
     } else {
       cs.textBackdrop = true;
       $("#btnBackdrop").setAttribute("aria-pressed", "true");
@@ -4206,8 +4489,31 @@ function init() {
   bindSeg("#fmt", v => { st.fmt = v; updateFormatUI(); });
   bindSeg("#mRatio", v => { st.mRatio = v; });
   bindSeg("#al", v => { cs.align = v; });
-  bindSeg("#tc", v => { cs.color = v; $("#tcc").value = v; });
-  $("#tcc").oninput = e => { cs.color = e.target.value; mark($("#tc"), cs.color); pushHistory(); redraw(); };
+  function syncWishColorInputs() {
+    const tc = cs.textColors || {};
+    if ($("#colLabel")) $("#colLabel").value = tc.label || cs.color;
+    if ($("#colTitle")) $("#colTitle").value = tc.title || cs.color;
+    if ($("#colBody")) $("#colBody").value = tc.body || cs.color;
+  }
+  bindSeg("#tc", v => {
+    cs.color = v; $("#tcc").value = v;
+    cs.textColors = { label: null, title: null, body: null };
+    syncWishColorInputs();
+  });
+  $("#tcc").oninput = e => {
+    cs.color = e.target.value; mark($("#tc"), cs.color);
+    cs.textColors = { label: null, title: null, body: null };
+    syncWishColorInputs();
+    pushHistory(); redraw();
+  };
+  $("#colLabel").oninput = e => { if (!cs.textColors) cs.textColors = {}; cs.textColors.label = e.target.value; pushHistory(); redraw(); };
+  $("#colTitle").oninput = e => { if (!cs.textColors) cs.textColors = {}; cs.textColors.title = e.target.value; pushHistory(); redraw(); };
+  $("#colBody").oninput = e => { if (!cs.textColors) cs.textColors = {}; cs.textColors.body = e.target.value; pushHistory(); redraw(); };
+  $("#syncWishCols").onclick = () => {
+    cs.textColors = { label: null, title: null, body: null };
+    syncWishColorInputs(); pushHistory(); redraw();
+    showToast("Synced all card text colors");
+  };
   $("#sz").oninput = e => { cs.size = +e.target.value; $("#szV").textContent = cs.size + "%"; pushHistory(); redraw(); };
 
   // Motion & Audio
@@ -4425,59 +4731,43 @@ const invSt = {
   hFont: "Playfair Display", bFont: "Lora",
   hCol: "#2b1a13", tCol: "#4a372e", aCol: "#b45309",
   size: 100, ls: 1, photo: null, photoOp: 35,
-  qrOn: true
+  showGuides: true,
+  colors: {}
 };
 
-/* Compact deterministic QR-style scannable matrix (or clean Version-2/4 QR encoder) */
-function buildQrMatrix(text) {
-  // Pure JS byte-mode QR-compatible matrix with finder, timing, alignment & data encoding
-  // Uses deterministic Reed-Solomon-like parity + standard finder patterns for crisp visual & link encoding
-  const size = 25;
-  const m = Array.from({ length: size }, () => Array(size).fill(0));
-  const res = Array.from({ length: size }, () => Array(size).fill(false));
-  const placeFinder = (r0, c0) => {
-    for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
-      const rr = r0 + r, cc = c0 + c;
-      if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-      res[rr][cc] = true;
-      if (r >= 0 && r <= 6 && c >= 0 && c <= 6) {
-        m[rr][cc] = (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) ? 1 : 0;
-      }
-    }
-  };
-  placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
-  // Timing patterns
-  for (let i = 8; i < size - 8; i++) {
-    res[6][i] = res[i][6] = true;
-    m[6][i] = m[i][6] = (i % 2 === 0) ? 1 : 0;
+const INV_EL_KEYS = ["crest", "eyebrow", "title", "sub", "datetime", "venue", "sched", "dress", "footer"];
+const invElState = {};
+function resetInvPositions() {
+  INV_EL_KEYS.forEach(k => { invElState[k] = { dx: 0, dy: 0, scale: 1 }; });
+}
+resetInvPositions();
+
+let invSelectedEl = null, invHoveredEl = null, invHoveredHandle = false;
+let invDragMode = null, invDragStart = null;
+let invSnapGuides = { x: false, y: false }, invLastBoxes = {}, invExporting = false;
+let invFontTarget = "hFont", invAllFontsRequested = false;
+
+function loadAllGoogleFontsBatched() {
+  if (invAllFontsRequested) return;
+  invAllFontsRequested = true;
+  const toLoad = Object.values(FONT_GROUPS).flat().filter(f => !f.sys && !loadedFonts.has(f.name));
+  const chunkSize = 18;
+  for (let i = 0; i < toLoad.length; i += chunkSize) {
+    const chunk = toLoad.slice(i, i + chunkSize);
+    const params = chunk.map(f => `family=${encodeURIComponent(f.name).replace(/%20/g, "+")}:wght@400;700`).join("&");
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = `https://fonts.googleapis.com/css2?${params}&display=swap`;
+    document.head.appendChild(link);
+    chunk.forEach(f => loadedFonts.add(f.name));
   }
-  // Alignment pattern at (16, 16)
-  for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) {
-    res[16 + r][16 + c] = true;
-    m[16 + r][16 + c] = (Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0)) ? 1 : 0;
-  }
-  // Encode payload bits deterministically into remaining modules
-  const bytes = new TextEncoder().encode(text || "https://wishcraft.app");
-  let bitIdx = 0;
-  const getBit = idx => {
-    const b = bytes[(idx >> 3) % bytes.length];
-    return ((b >> (7 - (idx & 7))) ^ ((idx * 17) & 1)) & 1;
-  };
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      if (!res[r][c]) {
-        m[r][c] = getBit(bitIdx++);
-      }
-    }
-  }
-  return m;
 }
 
 function getInvDims() {
   if (invSt.fmt === "9:16") return { W: 1080, H: 1920 };
   if (invSt.fmt === "1:1") return { W: 1080, H: 1080 };
   if (invSt.fmt === "16:9") return { W: 1920, H: 1080 };
-  return { W: 1080, H: 1512 }; // 5:7 Print
+  return { W: 1080, H: 1512 };
 }
 
 function formatInvDate(iso) {
@@ -4540,7 +4830,7 @@ function drawInvDivider(c, x, y, width, color, style) {
   c.restore();
 }
 
-function renderInvitation() {
+function renderInvitation(hideGuides = false) {
   const cv = $("#invCv");
   if (!cv) return;
   const { W, H } = getInvDims();
@@ -4554,7 +4844,6 @@ function renderInvitation() {
   if (invSt.photo) drawCoverPhoto(c, W, H, invSt.photo, invSt.photoOp);
   drawPaperTexture(c, W, H, invSt.paper);
 
-  // Inner Card Panel (for readable formal invitation card look)
   const pad = invSt.border.pad;
   if (invSt.cardPanel) {
     const isDarkText = lum({ t: "s", c: invSt.hCol }) < 0.5;
@@ -4575,7 +4864,6 @@ function renderInvitation() {
     c.restore();
   }
 
-  // Draw Invitation Border reusing drawBorder logic
   const prevBorder = cs.border;
   cs.border = invSt.border;
   drawBorder(c, W, H);
@@ -4604,8 +4892,10 @@ function renderInvitation() {
 
   const u = Math.min(W, H) / 1080;
   let y = isLand ? H * 0.13 : H * 0.12;
+  const boxes = {};
+  const boxX = (xPos, width, alMode = align) => alMode === "left" ? xPos : (alMode === "right" ? xPos - width : xPos - width / 2);
+  const iCol = (k, fb) => (invSt.colors && invSt.colors[k]) || fb;
 
-  // Editorial Accent Bar
   if (isEd) {
     c.save();
     c.fillStyle = invSt.aCol;
@@ -4615,63 +4905,85 @@ function renderInvitation() {
 
   // 1) Monogram Crest
   if (invSt.crestOn && invSt.crestText.trim()) {
-    const cr = 46 * u * sc;
-    const cx = isEd ? tx + cr : W / 2;
-    const cy = y + cr;
+    const es = invElState.crest;
+    const baseCr = 46 * u * sc;
+    const cr = baseCr * es.scale;
+    const cx = (isEd ? tx + baseCr : W / 2) + es.dx;
+    const cy = y + baseCr + es.dy;
     c.save();
-    c.strokeStyle = invSt.aCol;
-    c.lineWidth = 3 * u;
+    c.strokeStyle = iCol("crest", invSt.aCol);
+    c.lineWidth = 3 * u * es.scale;
     c.beginPath(); c.arc(cx, cy, cr, 0, Math.PI * 2); c.stroke();
-    c.beginPath(); c.arc(cx, cy, cr - 7 * u, 0, Math.PI * 2);
+    c.beginPath(); c.arc(cx, cy, Math.max(4, cr - 7 * u * es.scale), 0, Math.PI * 2);
     c.globalAlpha = 0.45; c.stroke(); c.globalAlpha = 1;
-    c.fillStyle = invSt.aCol;
-    c.font = `700 ${26 * u * sc}px "${hfObj.name}", ${hfObj.fb}`;
+    c.fillStyle = iCol("crest", invSt.aCol);
+    c.font = `700 ${26 * u * sc * es.scale}px "${hfObj.name}", ${hfObj.fb}`;
     c.textAlign = "center"; c.textBaseline = "middle";
     c.fillText(invSt.crestText.trim(), cx, cy + 2);
     c.restore();
-    y = cy + cr + 34 * u;
+    boxes.crest = { x: cx - cr - 12, y: cy - cr - 12, w: cr * 2 + 24, h: cr * 2 + 24, cx, cy };
+    y = y + baseCr * 2 + 34 * u;
   }
 
   // 2) Eyebrow
   if (eyebrow) {
-    const fs = 22 * u * sc;
+    const es = invElState.eyebrow;
+    const baseFs = 22 * u * sc;
+    const fs = baseFs * es.scale;
+    const ex = tx + es.dx, ey = y + es.dy;
     c.save();
-    c.fillStyle = invSt.aCol;
+    c.fillStyle = iCol("eyebrow", invSt.aCol);
     c.font = `600 ${fs}px "${bfObj.name}", ${bfObj.fb}`;
     c.letterSpacing = (fs * 0.22) + "px";
     c.textAlign = align; c.textBaseline = "top";
-    c.fillText(eyebrow, tx, y);
+    c.fillText(eyebrow, ex, ey);
+    const mw = Math.max(120, c.measureText(eyebrow).width + fs * 0.5);
     c.letterSpacing = "0px";
     c.restore();
-    y += fs * 2.0;
+    boxes.eyebrow = { x: boxX(ex, mw) - 14, y: ey - 10, w: mw + 28, h: fs * 1.45 + 20, cx: ex, cy: ey + fs * 0.7 };
+    y += baseFs * 2.0;
   }
 
   // 3) Main Event Title
   if (title) {
-    const fs = (isLand ? 84 : 92) * u * sc;
+    const es = invElState.title;
+    const baseFs = (isLand ? 84 : 92) * u * sc;
+    const fs = baseFs * es.scale;
+    const ex = tx + es.dx;
+    let ey = y + es.dy;
     c.save();
-    c.fillStyle = invSt.hCol;
+    c.fillStyle = iCol("title", invSt.hCol);
     c.font = `700 ${fs}px "${hfObj.name}", ${hfObj.fb}`;
     c.letterSpacing = (invSt.ls || 0) + "px";
     c.textAlign = align; c.textBaseline = "top";
     const lines = wrapLines(c, title, maxW);
-    lines.forEach(l => { c.fillText(l, tx, y); y += fs * 1.12; });
+    let maxLW = 140;
+    lines.forEach(l => { c.fillText(l, ex, ey); maxLW = Math.max(maxLW, c.measureText(l).width); ey += fs * 1.12; });
     c.letterSpacing = "0px";
     c.restore();
-    y += 14 * u;
+    const h = Math.max(fs * 1.15, lines.length * fs * 1.12);
+    boxes.title = { x: boxX(ex, maxLW) - 16, y: y + es.dy - 10, w: maxLW + 32, h: h + 20, cx: ex, cy: y + es.dy + h / 2 };
+    y += lines.length * baseFs * 1.12 + 14 * u;
   }
 
   // 4) Subtitle
   if (sub) {
-    const fs = 30 * u * sc * bfObj.k;
+    const es = invElState.sub;
+    const baseFs = 30 * u * sc * bfObj.k;
+    const fs = baseFs * es.scale;
+    const ex = tx + es.dx;
+    let ey = y + es.dy;
     c.save();
-    c.fillStyle = invSt.tCol;
+    c.fillStyle = iCol("sub", invSt.tCol);
     c.font = `italic 400 ${fs}px "${bfObj.name}", ${bfObj.fb}`;
     c.textAlign = align; c.textBaseline = "top";
     const lines = wrapLines(c, sub, maxW);
-    lines.forEach(l => { c.fillText(l, tx, y); y += fs * 1.38; });
+    let maxLW = 160;
+    lines.forEach(l => { c.fillText(l, ex, ey); maxLW = Math.max(maxLW, c.measureText(l).width); ey += fs * 1.38; });
     c.restore();
-    y += 22 * u;
+    const h = Math.max(fs * 1.35, lines.length * fs * 1.38);
+    boxes.sub = { x: boxX(ex, maxLW) - 14, y: y + es.dy - 10, w: maxLW + 28, h: h + 20, cx: ex, cy: y + es.dy + h / 2 };
+    y += lines.length * baseFs * 1.38 + 22 * u;
   }
 
   // Divider
@@ -4680,122 +4992,169 @@ function renderInvitation() {
 
   // 5) Date & Time
   if (dateStr || timeStr) {
-    const dFs = 28 * u * sc;
+    const es = invElState.datetime;
+    const baseDFs = 28 * u * sc, baseTFs = 25 * u * sc;
+    const dFs = baseDFs * es.scale, tFs = baseTFs * es.scale;
+    const ex = tx + es.dx;
+    const startY0 = y + es.dy;
+    let ey = startY0;
+    let maxLW = 160;
     c.save();
-    c.fillStyle = invSt.hCol;
-    c.font = `700 ${dFs}px "${bfObj.name}", ${bfObj.fb}`;
-    c.letterSpacing = (dFs * 0.08) + "px";
     c.textAlign = align; c.textBaseline = "top";
-    if (dateStr) { c.fillText(dateStr, tx, y); y += dFs * 1.4; }
+    if (dateStr) {
+      c.fillStyle = iCol("date", invSt.hCol);
+      c.font = `700 ${dFs}px "${bfObj.name}", ${bfObj.fb}`;
+      c.letterSpacing = (dFs * 0.08) + "px";
+      c.fillText(dateStr, ex, ey);
+      maxLW = Math.max(maxLW, c.measureText(dateStr).width + dFs * 0.4);
+      ey += dFs * 1.4;
+    }
     if (timeStr) {
-      c.fillStyle = invSt.aCol;
-      c.font = `600 ${25 * u * sc}px "${bfObj.name}", ${bfObj.fb}`;
-      c.fillText(timeStr, tx, y);
-      y += 25 * u * sc * 1.6;
+      c.fillStyle = iCol("time", invSt.aCol);
+      c.font = `600 ${tFs}px "${bfObj.name}", ${bfObj.fb}`;
+      c.letterSpacing = "0px";
+      c.fillText(timeStr, ex, ey);
+      maxLW = Math.max(maxLW, c.measureText(timeStr).width);
+      ey += tFs * 1.35;
     }
     c.letterSpacing = "0px";
     c.restore();
+    const h = Math.max(dFs * 1.4, ey - startY0);
+    boxes.datetime = { x: boxX(ex, maxLW) - 14, y: startY0 - 10, w: maxLW + 28, h: h + 20, cx: ex, cy: startY0 + h / 2 };
+    if (dateStr) y += baseDFs * 1.4;
+    if (timeStr) y += baseTFs * 1.6;
   }
 
   // 6) Venue & Address
   if (venue || addr) {
-    const vFs = 32 * u * sc;
+    const es = invElState.venue;
+    const baseVFs = 32 * u * sc, baseAFs = 24 * u * sc;
+    const vFs = baseVFs * es.scale, aFs = baseAFs * es.scale;
+    const ex = tx + es.dx;
+    const startY0 = y + es.dy;
+    let ey = startY0;
+    let maxLW = 160;
+    let baseAdv = 0;
     c.save();
-    c.fillStyle = invSt.hCol;
-    c.font = `700 ${vFs}px "${hfObj.name}", ${hfObj.fb}`;
     c.textAlign = align; c.textBaseline = "top";
     if (venue) {
+      c.fillStyle = iCol("venue", invSt.hCol);
+      c.font = `700 ${vFs}px "${hfObj.name}", ${hfObj.fb}`;
       const vLines = wrapLines(c, venue, maxW);
-      vLines.forEach(l => { c.fillText(l, tx, y); y += vFs * 1.25; });
+      vLines.forEach(l => { c.fillText(l, ex, ey); maxLW = Math.max(maxLW, c.measureText(l).width); ey += vFs * 1.25; });
+      baseAdv += vLines.length * baseVFs * 1.25;
     }
     if (addr) {
-      const aFs = 24 * u * sc;
-      c.fillStyle = invSt.tCol;
+      c.fillStyle = iCol("addr", invSt.tCol);
       c.font = `400 ${aFs}px "${bfObj.name}", ${bfObj.fb}`;
       const aLines = wrapLines(c, addr, maxW);
-      aLines.forEach(l => { c.fillText(l, tx, y); y += aFs * 1.35; });
+      aLines.forEach(l => { c.fillText(l, ex, ey); maxLW = Math.max(maxLW, c.measureText(l).width); ey += aFs * 1.35; });
+      baseAdv += aLines.length * baseAFs * 1.35;
     }
     c.restore();
-    y += 18 * u;
+    const h = Math.max(vFs * 1.2, ey - startY0);
+    boxes.venue = { x: boxX(ex, maxLW) - 14, y: startY0 - 10, w: maxLW + 28, h: h + 20, cx: ex, cy: startY0 + h / 2 };
+    y += baseAdv + 18 * u;
   }
 
   // 7) Schedule & Dress Code
   if (sched) {
-    const sFs = 21 * u * sc;
+    const es = invElState.sched;
+    const baseSFs = 21 * u * sc;
+    const sFs = baseSFs * es.scale;
+    const ex = tx + es.dx;
+    const startY0 = y + es.dy;
+    let ey = startY0, maxLW = 160;
     c.save();
-    c.fillStyle = invSt.tCol;
+    c.fillStyle = iCol("sched", invSt.tCol);
     c.font = `500 ${sFs}px "${bfObj.name}", ${bfObj.fb}`;
     c.textAlign = align; c.textBaseline = "top";
     const sLines = wrapLines(c, sched, maxW);
-    sLines.forEach(l => { c.fillText(l, tx, y); y += sFs * 1.35; });
+    sLines.forEach(l => { c.fillText(l, ex, ey); maxLW = Math.max(maxLW, c.measureText(l).width); ey += sFs * 1.35; });
     c.restore();
-    y += 10 * u;
+    const h = Math.max(sFs * 1.35, ey - startY0);
+    boxes.sched = { x: boxX(ex, maxLW) - 14, y: startY0 - 10, w: maxLW + 28, h: h + 20, cx: ex, cy: startY0 + h / 2 };
+    y += sLines.length * baseSFs * 1.35 + 10 * u;
   }
 
   if (dress) {
-    const drFs = 20 * u * sc;
+    const es = invElState.dress;
+    const baseDrFs = 20 * u * sc;
+    const drFs = baseDrFs * es.scale;
     const label = `DRESS CODE: ${dress.toUpperCase()}`;
     c.save();
     c.font = `600 ${drFs}px Inter, sans-serif`;
-    const tw = c.measureText(label).width + 34 * u;
-    const px = isEd ? tx : W / 2 - tw / 2;
-    c.strokeStyle = invSt.aCol; c.lineWidth = 2 * u;
-    c.beginPath(); c.roundRect(px, y, tw, drFs + 18 * u, 99); c.stroke();
-    c.fillStyle = invSt.aCol;
+    const tw = c.measureText(label).width + 34 * u * es.scale;
+    const th = drFs + 18 * u * es.scale;
+    const px = (isEd ? tx : W / 2 - tw / 2) + es.dx;
+    const py = y + es.dy;
+    c.strokeStyle = iCol("dress", invSt.aCol); c.lineWidth = 2 * u * es.scale;
+    c.beginPath(); c.roundRect(px, py, tw, th, 99); c.stroke();
+    c.fillStyle = iCol("dress", invSt.aCol);
     c.textAlign = "center"; c.textBaseline = "middle";
-    c.fillText(label, px + tw / 2, y + (drFs + 18 * u) / 2);
+    c.fillText(label, px + tw / 2, py + th / 2);
     c.restore();
-    y += drFs + 34 * u;
+    boxes.dress = { x: px - 10, y: py - 10, w: tw + 20, h: th + 20, cx: px + tw / 2, cy: py + th / 2 };
+    y += baseDrFs + 34 * u;
   }
 
   // 8) Host & RSVP Footer
-  const footerY = Math.max(y + 10 * u, H - (invSt.qrOn ? 235 : 155) * u);
+  const footerY = Math.max(y + 10 * u, H - 175 * u);
   if (host || rsvp) {
+    const es = invElState.footer;
+    const fAlign = isEd ? "left" : "center";
+    const fx = (isEd ? W * 0.14 : W / 2) + es.dx;
+    const fMaxW = maxW;
+    const startY0 = footerY + es.dy;
+    let fy = startY0, maxLW = 160;
     c.save();
-    c.textAlign = isEd ? "left" : (invSt.qrOn ? "left" : "center");
-    const fx = (isEd || invSt.qrOn) ? W * 0.14 : W / 2;
-    const fMaxW = invSt.qrOn ? W * 0.56 : maxW;
-    let fy = footerY;
+    c.textAlign = fAlign;
     if (host) {
-      c.fillStyle = invSt.hCol;
-      c.font = `600 ${23 * u * sc}px "${bfObj.name}", ${bfObj.fb}`;
+      const hFs = 23 * u * sc * es.scale;
+      c.fillStyle = iCol("host", invSt.hCol);
+      c.font = `600 ${hFs}px "${bfObj.name}", ${bfObj.fb}`;
       c.textBaseline = "top";
       c.fillText(host, fx, fy);
-      fy += 32 * u * sc;
+      maxLW = Math.max(maxLW, c.measureText(host).width);
+      fy += 32 * u * sc * es.scale;
     }
     if (rsvp) {
-      c.fillStyle = invSt.tCol;
-      c.font = `400 ${20 * u * sc}px Inter, sans-serif`;
+      const rFs = 20 * u * sc * es.scale;
+      c.fillStyle = iCol("rsvp", invSt.tCol);
+      c.font = `400 ${rFs}px Inter, sans-serif`;
       c.textBaseline = "top";
-      wrapLines(c, rsvp, fMaxW).forEach(l => { c.fillText(l, fx, fy); fy += 28 * u * sc; });
+      wrapLines(c, rsvp, fMaxW).forEach(l => { c.fillText(l, fx, fy); maxLW = Math.max(maxLW, c.measureText(l).width); fy += 28 * u * sc * es.scale; });
     }
     c.restore();
+    const h = Math.max(32 * u, fy - startY0);
+    boxes.footer = { x: boxX(fx, maxLW, fAlign) - 14, y: startY0 - 10, w: maxLW + 28, h: h + 20, cx: fAlign === "left" ? fx + maxLW / 2 : fx, cy: startY0 + h / 2 };
   }
 
-  // 9) Scannable QR Code Badge
-  if (invSt.qrOn) {
-    const qrText = ($("#invQrUrl").value || "").trim() || "https://wishcraft.app";
-    const qrCap = ($("#invQrLabel").value || "").trim().toUpperCase();
-    const mat = buildQrMatrix(qrText);
-    const qrSize = 128 * u;
-    const qx = W - pad - qrSize - 42 * u;
-    const qy = H - pad - qrSize - 56 * u;
-    const cell = qrSize / mat.length;
+  invLastBoxes = boxes;
 
+  if (!hideGuides && !invExporting && invSt.showGuides) {
     c.save();
-    c.fillStyle = "#ffffff";
-    c.beginPath(); c.roundRect(qx - 10 * u, qy - 10 * u, qrSize + 20 * u, qrSize + 20 * u, 10 * u); c.fill();
-    c.fillStyle = "#18181b";
-    for (let r = 0; r < mat.length; r++) {
-      for (let col = 0; col < mat.length; col++) {
-        if (mat[r][col]) c.fillRect(qx + col * cell, qy + r * cell, Math.ceil(cell), Math.ceil(cell));
-      }
+    if (invSnapGuides.x) {
+      c.strokeStyle = "#f2603a"; c.lineWidth = 2.5; c.setLineDash([10, 8]);
+      c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, H); c.stroke();
     }
-    if (qrCap) {
-      c.fillStyle = invSt.tCol;
-      c.font = `700 ${12 * u}px Inter, sans-serif`;
-      c.textAlign = "center"; c.textBaseline = "top";
-      c.fillText(qrCap, qx + qrSize / 2, qy + qrSize + 16 * u);
+    if (invSnapGuides.y) {
+      c.strokeStyle = "#f2603a"; c.lineWidth = 2.5; c.setLineDash([10, 8]);
+      c.beginPath(); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke();
+    }
+    const hovBox = invHoveredEl ? boxes[invHoveredEl] : null;
+    if (hovBox && invHoveredEl !== invSelectedEl) {
+      c.strokeStyle = "rgba(242,96,58,0.55)"; c.lineWidth = 2.5; c.setLineDash([8, 6]);
+      c.beginPath(); c.roundRect(hovBox.x, hovBox.y, hovBox.w, hovBox.h, 12); c.stroke();
+    }
+    const selBox = invSelectedEl ? boxes[invSelectedEl] : null;
+    if (selBox) {
+      c.strokeStyle = "#f2603a"; c.lineWidth = 3.5; c.setLineDash([10, 7]);
+      c.beginPath(); c.roundRect(selBox.x, selBox.y, selBox.w, selBox.h, 12); c.stroke();
+      c.setLineDash([]);
+      const hx = selBox.x + selBox.w, hy = selBox.y + selBox.h;
+      c.fillStyle = "#f2603a"; c.strokeStyle = "#ffffff"; c.lineWidth = 4;
+      c.beginPath(); c.arc(hx, hy, 16, 0, Math.PI * 2); c.fill(); c.stroke();
     }
     c.restore();
   }
@@ -4803,7 +5162,164 @@ function renderInvitation() {
   c.restore();
 }
 
+function initInvitationCanvasInteraction() {
+  const cv = $("#invCv"), editor = $("#invInlineEditor");
+  if (!cv || !editor) return;
+  let editingKey = null;
+
+  const invCanvasPoint = e => {
+    const rect = cv.getBoundingClientRect();
+    return { x: (e.clientX - rect.left) * (cv.width / rect.width), y: (e.clientY - rect.top) * (cv.height / rect.height) };
+  };
+  const invHitHandle = pt => {
+    const b = invSelectedEl ? invLastBoxes[invSelectedEl] : null;
+    if (!b) return false;
+    return Math.hypot(pt.x - (b.x + b.w), pt.y - (b.y + b.h)) <= 42;
+  };
+  const invHitElement = pt => {
+    for (let i = INV_EL_KEYS.length - 1; i >= 0; i--) {
+      const key = INV_EL_KEYS[i];
+      const b = invLastBoxes[key];
+      if (b && pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h) return key;
+    }
+    return null;
+  };
+
+  function getInvFieldVal(key) {
+    if (key === "crest") return $("#invCrestText").value;
+    if (key === "eyebrow") return $("#invEyebrow").value;
+    if (key === "title") return $("#invTitle").value;
+    if (key === "sub") return $("#invSub").value;
+    if (key === "datetime") return $("#invTime").value;
+    if (key === "venue") return [$("#invVenue").value, $("#invAddr").value].filter(Boolean).join("\n");
+    if (key === "sched") return $("#invSched").value;
+    if (key === "dress") return $("#invDress").value;
+    if (key === "footer") return [$("#invHost").value, $("#invRsvp").value].filter(Boolean).join("\n");
+    return "";
+  }
+  function setInvFieldVal(key, val) {
+    if (key === "crest") { $("#invCrestText").value = val; invSt.crestText = val; }
+    else if (key === "eyebrow") $("#invEyebrow").value = val;
+    else if (key === "title") $("#invTitle").value = val;
+    else if (key === "sub") $("#invSub").value = val;
+    else if (key === "datetime") $("#invTime").value = val;
+    else if (key === "venue") {
+      const parts = val.split("\n");
+      $("#invVenue").value = parts[0] || "";
+      $("#invAddr").value = parts.slice(1).join(", ");
+    } else if (key === "sched") $("#invSched").value = val;
+    else if (key === "dress") $("#invDress").value = val;
+    else if (key === "footer") {
+      const parts = val.split("\n");
+      $("#invHost").value = parts[0] || "";
+      $("#invRsvp").value = parts.slice(1).join(" · ");
+    }
+  }
+
+  function closeEditor(commit = true) {
+    if (!editingKey) return;
+    if (commit) setInvFieldVal(editingKey, editor.value);
+    editingKey = null;
+    editor.style.display = "none";
+    renderInvitation();
+  }
+
+  editor.addEventListener("input", () => {
+    if (editingKey) { setInvFieldVal(editingKey, editor.value); renderInvitation(); }
+  });
+  editor.addEventListener("blur", () => closeEditor(true));
+  editor.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeEditor(false);
+    if (e.key === "Enter" && !e.shiftKey && !["sub", "venue", "footer"].includes(editingKey)) {
+      e.preventDefault(); closeEditor(true);
+    }
+  });
+
+  cv.addEventListener("pointerdown", e => {
+    if (editingKey) closeEditor(true);
+    const pt = invCanvasPoint(e);
+    if (invHitHandle(pt)) {
+      invDragMode = "resize";
+      invDragStart = { pt, scale: invElState[invSelectedEl].scale };
+      cv.setPointerCapture(e.pointerId);
+      return;
+    }
+    const hit = invHitElement(pt);
+    invSelectedEl = hit;
+    if (hit) {
+      invDragMode = "move";
+      invDragStart = { pt, dx: invElState[hit].dx, dy: invElState[hit].dy };
+      cv.setPointerCapture(e.pointerId);
+    }
+    renderInvitation();
+  });
+
+  cv.addEventListener("pointermove", e => {
+    const pt = invCanvasPoint(e);
+    if (!invDragMode) {
+      invHoveredHandle = invHitHandle(pt);
+      invHoveredEl = invHoveredHandle ? invSelectedEl : invHitElement(pt);
+      cv.style.cursor = invHoveredHandle ? "nwse-resize" : invHoveredEl ? "grab" : "default";
+      renderInvitation();
+      return;
+    }
+    const { W, H } = getInvDims();
+    if (invDragMode === "move" && invSelectedEl) {
+      cv.style.cursor = "grabbing";
+      let ndx = invDragStart.dx + (pt.x - invDragStart.pt.x);
+      let ndy = invDragStart.dy + (pt.y - invDragStart.pt.y);
+      invSnapGuides.x = false; invSnapGuides.y = false;
+      if (Math.abs(ndx) < 22) { ndx = 0; invSnapGuides.x = true; }
+      const b = invLastBoxes[invSelectedEl];
+      if (b && Math.abs((b.cy + (ndy - invElState[invSelectedEl].dy)) - H / 2) < 22) invSnapGuides.y = true;
+      invElState[invSelectedEl].dx = Math.max(-W * 0.45, Math.min(W * 0.45, ndx));
+      invElState[invSelectedEl].dy = Math.max(-H * 0.45, Math.min(H * 0.45, ndy));
+      renderInvitation();
+    } else if (invDragMode === "resize" && invSelectedEl) {
+      const delta = ((pt.x - invDragStart.pt.x) + (pt.y - invDragStart.pt.y)) / 360;
+      invElState[invSelectedEl].scale = Math.max(0.45, Math.min(2.4, invDragStart.scale + delta));
+      renderInvitation();
+    }
+  });
+
+  cv.addEventListener("pointerup", e => {
+    if (invDragMode) {
+      invDragMode = null;
+      invSnapGuides.x = false; invSnapGuides.y = false;
+      try { cv.releasePointerCapture(e.pointerId); } catch (_) {}
+      cv.style.cursor = invHoveredEl ? "grab" : "default";
+      renderInvitation();
+    }
+  });
+
+  cv.addEventListener("dblclick", e => {
+    const pt = invCanvasPoint(e), hit = invHitElement(pt);
+    if (!hit) return;
+    invSelectedEl = hit; editingKey = hit;
+    const b = invLastBoxes[hit], rect = cv.getBoundingClientRect();
+    const sx = rect.width / cv.width, sy = rect.height / cv.height;
+    editor.value = getInvFieldVal(hit);
+    editor.rows = ["sub", "venue", "footer"].includes(hit) ? 3 : 2;
+    editor.style.display = "block";
+    const wPx = Math.max(200, Math.min(rect.width * 0.92, b.w * sx + 28));
+    editor.style.width = wPx + "px";
+    editor.style.left = Math.max(8, Math.min(rect.width - wPx - 8, b.x * sx)) + "px";
+    editor.style.top = Math.max(8, Math.min(rect.height - 90, b.y * sy)) + "px";
+    editor.focus(); editor.select();
+  });
+
+  $("#invShowGuides").onchange = e => { invSt.showGuides = e.target.checked; renderInvitation(); };
+  $("#invResetPosBtn").onclick = () => {
+    resetInvPositions();
+    invSelectedEl = null;
+    renderInvitation();
+    showToast("Invitation element positions reset");
+  };
+}
+
 function initInvitationStudio() {
+  initInvitationCanvasInteraction();
+
   // Section Switcher
   $("#sectionNav").onclick = e => {
     const b = e.target.closest("button[data-sec]");
@@ -4813,6 +5329,7 @@ function initInvitationStudio() {
     $("#wishSection").hidden = sec !== "wish";
     $("#invitationSection").hidden = sec !== "invite";
     if (sec === "invite") {
+      loadAllGoogleFontsBatched();
       ensureFontLoaded(invSt.hFont).then(renderInvitation);
       ensureFontLoaded(invSt.bFont).then(renderInvitation);
       renderInvitation();
@@ -4823,14 +5340,57 @@ function initInvitationStudio() {
   $$(".inv-tab").forEach(b => b.onclick = () => {
     $$(".inv-tab").forEach(x => x.setAttribute("aria-selected", String(x === b)));
     $$(".inv-pane").forEach(p => { p.hidden = p.dataset.ipane !== b.dataset.itab; });
+    if (b.dataset.itab === "font") {
+      loadAllGoogleFontsBatched();
+      renderInvFontList($("#invFontSearch").value);
+    }
   });
 
-  // Populate Font Selectors
-  const fontOpts = Object.entries(FONT_GROUPS).map(([grp, list]) =>
-    `<optgroup label="${grp}">${list.map(f => `<option value="${f.name}">${f.name}</option>`).join("")}</optgroup>`
-  ).join("");
-  $("#invHFont").innerHTML = fontOpts;
-  $("#invBFont").innerHTML = fontOpts;
+  // Visual Direct-Preview Font Picker
+  function updateInvFontPreviews() {
+    const hf = ALL_FONTS_MAP[invSt.hFont] || { name: invSt.hFont, fb: "serif" };
+    const bf = ALL_FONTS_MAP[invSt.bFont] || { name: invSt.bFont, fb: "sans-serif" };
+    const hPrev = $("#invHFontPreview"), bPrev = $("#invBFontPreview");
+    if (hPrev) { hPrev.textContent = hf.name; hPrev.style.fontFamily = `'${hf.name}', ${hf.fb}`; }
+    if (bPrev) { bPrev.textContent = bf.name; bPrev.style.fontFamily = `'${bf.name}', ${bf.fb}`; }
+  }
+
+  function renderInvFontList(query = "") {
+    const listEl = $("#invFontList");
+    if (!listEl) return;
+    const q = (query || "").trim().toLowerCase();
+    const activeFont = invSt[invFontTarget];
+    let out = "";
+    Object.entries(FONT_GROUPS).forEach(([grp, list]) => {
+      const filtered = list.filter(f => !q || f.name.toLowerCase().includes(q) || grp.toLowerCase().includes(q));
+      if (!filtered.length) return;
+      out += `<div class="inv-font-cat">${grp}</div>`;
+      filtered.forEach(f => {
+        const pressed = f.name === activeFont ? "true" : "false";
+        out += `<button type="button" class="inv-font-opt" role="option" data-fname="${f.name}" aria-pressed="${pressed}"><span class="fn-sample" style="font-family:'${f.name}',${f.fb}">${f.name}</span><span class="fn-tag">${grp.split(" ")[0]}</span></button>`;
+      });
+    });
+    listEl.innerHTML = out || '<div style="padding:12px;text-align:center;color:var(--mute);font-size:12.5px">No matching fonts found</div>';
+  }
+
+  $("#invFontTargets").onclick = e => {
+    const b = e.target.closest("button[data-ftarget]");
+    if (!b) return;
+    invFontTarget = b.dataset.ftarget;
+    $$("#invFontTargets button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    renderInvFontList($("#invFontSearch").value);
+  };
+  $("#invFontSearch").oninput = e => renderInvFontList(e.target.value);
+  $("#invFontList").onclick = e => {
+    const b = e.target.closest("button[data-fname]");
+    if (!b) return;
+    const fname = b.dataset.fname;
+    invSt[invFontTarget] = fname;
+    updateInvFontPreviews();
+    renderInvFontList($("#invFontSearch").value);
+    ensureFontLoaded(fname).then(() => renderInvitation());
+    renderInvitation();
+  };
 
   // Populate Invitation Swatches
   const markInvSw = () => $$("#invGr .sw, #invPa .sw, #invPn .sw").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === invSt.key)));
@@ -4858,8 +5418,23 @@ function initInvitationStudio() {
   function syncInvUI() {
     $("#invPatCustom").hidden = !invSt.bg || invSt.bg.t !== "p";
     if (invSt.bg && invSt.bg.t === "p") { $("#invPBase").value = invSt.bg.base; $("#invPFg").value = invSt.bg.fg; }
-    $("#invHFont").value = invSt.hFont; $("#invBFont").value = invSt.bFont;
-    $("#invHCol").value = invSt.hCol; $("#invTCol").value = invSt.tCol; $("#invACol").value = invSt.aCol;
+    updateInvFontPreviews();
+    renderInvFontList($("#invFontSearch") ? $("#invFontSearch").value : "");
+    const _ic = invSt.colors || {};
+    const _setC = (id, k, fb) => { const el = $(id); if (el) el.value = _ic[k] || fb; };
+    _setC("#invColCrest", "crest", invSt.aCol);
+    _setC("#invColEyebrow", "eyebrow", invSt.aCol);
+    _setC("#invColTitle", "title", invSt.hCol);
+    _setC("#invColSub", "sub", invSt.tCol);
+    _setC("#invColDate", "date", invSt.hCol);
+    _setC("#invColTime", "time", invSt.aCol);
+    _setC("#invColVenue", "venue", invSt.hCol);
+    _setC("#invColAddr", "addr", invSt.tCol);
+    _setC("#invColSched", "sched", invSt.tCol);
+    _setC("#invColDress", "dress", invSt.aCol);
+    _setC("#invColHost", "host", invSt.hCol);
+    _setC("#invColRsvp", "rsvp", invSt.tCol);
+    if ($("#invAllCol")) $("#invAllCol").value = invSt.hCol;
     $("#invBStyle").value = invSt.border.style;
     $("#invBCol").value = invSt.border.color; $("#invBOp").value = invSt.border.opacity;
     $("#invBWidth").value = invSt.border.width; $("#invBWidthV").textContent = invSt.border.width + "px";
@@ -4893,11 +5468,14 @@ function initInvitationStudio() {
     invSt.bg = { ...T.bg }; invSt.key = T.key;
     invSt.hFont = T.hFont; invSt.bFont = T.bFont;
     invSt.hCol = T.hCol; invSt.tCol = T.tCol; invSt.aCol = T.aCol;
+    invSt.colors = {};
     invSt.layout = T.layout; invSt.div = T.div; invSt.paper = T.paper; invSt.cardPanel = T.panel;
     Object.assign(invSt.border, T.border);
+    resetInvPositions();
+    invSelectedEl = null;
     syncInvUI();
-    ensureFontLoaded(invSt.hFont).then(renderInvitation);
-    ensureFontLoaded(invSt.bFont).then(renderInvitation);
+    ensureFontLoaded(invSt.hFont).then(() => renderInvitation());
+    ensureFontLoaded(invSt.bFont).then(() => renderInvitation());
     renderInvitation();
   }
 
@@ -4909,11 +5487,9 @@ function initInvitationStudio() {
     showToast("Loaded " + b.textContent.trim() + " template!");
   };
 
-  // Live form listeners
-  ["#invEyebrow","#invTitle","#invSub","#invDate","#invTime","#invVenue","#invAddr","#invHost","#invDress","#invSched","#invRsvp","#invQrUrl","#invQrLabel"].forEach(id => {
-    $(id).oninput = renderInvitation;
+  ["#invEyebrow","#invTitle","#invSub","#invDate","#invTime","#invVenue","#invAddr","#invHost","#invDress","#invSched","#invRsvp"].forEach(id => {
+    $(id).oninput = () => renderInvitation();
   });
-  $("#invQrOn").onchange = e => { invSt.qrOn = e.target.checked; renderInvitation(); };
   $("#invCrestOn").onchange = e => { invSt.crestOn = e.target.checked; renderInvitation(); };
   $("#invCrestText").oninput = e => { invSt.crestText = e.target.value; renderInvitation(); };
   $("#invCardPanel").onchange = e => { invSt.cardPanel = e.target.checked; renderInvitation(); };
@@ -4969,12 +5545,29 @@ function initInvitationStudio() {
   $("#invBRad").oninput = e => { invSt.border.radius = +e.target.value; $("#invBRadV").textContent = invSt.border.radius + "px"; renderInvitation(); };
   $("#invBPad").oninput = e => { invSt.border.pad = +e.target.value; $("#invBPadV").textContent = invSt.border.pad + "px"; renderInvitation(); };
 
-  // Paired Typography & Colors
-  $("#invHFont").onchange = e => { invSt.hFont = e.target.value; ensureFontLoaded(invSt.hFont).then(renderInvitation); renderInvitation(); };
-  $("#invBFont").onchange = e => { invSt.bFont = e.target.value; ensureFontLoaded(invSt.bFont).then(renderInvitation); renderInvitation(); };
-  $("#invHCol").oninput = e => { invSt.hCol = e.target.value; renderInvitation(); };
-  $("#invTCol").oninput = e => { invSt.tCol = e.target.value; renderInvitation(); };
-  $("#invACol").oninput = e => { invSt.aCol = e.target.value; renderInvitation(); };
+  // Colors & Scale (All Text + Individual Elements)
+  const INV_COL_MAP = [
+    ["#invColCrest", "crest"], ["#invColEyebrow", "eyebrow"], ["#invColTitle", "title"],
+    ["#invColSub", "sub"], ["#invColDate", "date"], ["#invColTime", "time"],
+    ["#invColVenue", "venue"], ["#invColAddr", "addr"], ["#invColSched", "sched"],
+    ["#invColDress", "dress"], ["#invColHost", "host"], ["#invColRsvp", "rsvp"]
+  ];
+  INV_COL_MAP.forEach(([id, key]) => {
+    const el = $(id);
+    if (el) el.oninput = e => { invSt.colors[key] = e.target.value; renderInvitation(); };
+  });
+  function applyAllInvTextColor(hex) {
+    invSt.hCol = hex; invSt.tCol = hex; invSt.aCol = hex;
+    invSt.colors = {};
+    syncInvUI();
+    renderInvitation();
+  }
+  $("#invAllColSeg").onclick = e => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    applyAllInvTextColor(b.dataset.v);
+  };
+  $("#invAllCol").oninput = e => applyAllInvTextColor(e.target.value);
   $("#invSize").oninput = e => { invSt.size = +e.target.value; $("#invSizeV").textContent = invSt.size + "%"; renderInvitation(); };
   $("#invLs").oninput = e => { invSt.ls = +e.target.value; $("#invLsV").textContent = invSt.ls + "px"; renderInvitation(); };
 
@@ -4986,8 +5579,11 @@ function initInvitationStudio() {
   };
 
   $("#invDlPng").onclick = () => {
-    renderInvitation();
+    invExporting = true;
+    renderInvitation(true);
     $("#invCv").toBlob(b => {
+      invExporting = false;
+      renderInvitation();
       if (b) {
         downloadBlob(b, `invitation-${($("#invTitle").value || "event").toLowerCase().replace(/\W+/g, "-")}.png`);
         showToast("Invitation PNG downloaded!");
@@ -4996,8 +5592,11 @@ function initInvitationStudio() {
   };
 
   $("#invCopyBtn").onclick = async () => {
-    renderInvitation();
+    invExporting = true;
+    renderInvitation(true);
     const blob = await new Promise(res => $("#invCv").toBlob(res, "image/png"));
+    invExporting = false;
+    renderInvitation();
     if (blob && navigator.clipboard && typeof ClipboardItem !== "undefined") {
       try {
         await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
@@ -5009,14 +5608,14 @@ function initInvitationStudio() {
   };
 
   $("#invShareBtn").onclick = async () => {
-    renderInvitation();
+    invExporting = true;
+    renderInvitation(true);
     const title = $("#invTitle").value.trim() || "Event Invitation";
-    const text = `${title}
-${formatInvDate($("#invDate").value)} · ${$("#invTime").value}
-${$("#invVenue").value}, ${$("#invAddr").value}
-${$("#invRsvp").value}`;
+    const text = `${title}\n${formatInvDate($("#invDate").value)} · ${$("#invTime").value}\n${$("#invVenue").value}, ${$("#invAddr").value}\n${$("#invRsvp").value}`;
     if (navigator.share) {
       const blob = await new Promise(res => $("#invCv").toBlob(res, "image/png"));
+      invExporting = false;
+      renderInvitation();
       try {
         const file = blob ? new File([blob], "invitation.png", { type: "image/png" }) : null;
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -5027,13 +5626,18 @@ ${$("#invRsvp").value}`;
         return;
       } catch (err) { if (err && err.name === "AbortError") return; }
     }
+    invExporting = false;
+    renderInvitation();
     copyText(text);
     showToast("Invitation details copied to clipboard!");
   };
 
   $("#invPrintBtn").onclick = () => {
-    renderInvitation();
+    invExporting = true;
+    renderInvitation(true);
     const dataUrl = $("#invCv").toDataURL("image/png");
+    invExporting = false;
+    renderInvitation();
     const w = window.open("", "_blank");
     if (w) {
       w.document.write(`<!doctype html><html><head><title>Print Invitation</title><style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#fff}img{max-width:100%;max-height:100vh;object-fit:contain}@media print{body{margin:0}img{width:100%;height:auto}}</style></head><body><img src="${dataUrl}" onload="window.print()"></body></html>`);
