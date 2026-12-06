@@ -711,7 +711,7 @@ footer{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,32px) 44px;tex
     </div>
     <div class="feat">
       <div><i>✍️</i><p style="margin:0"><b>Write &amp; Blend Tones</b><span>Combine multiple tones like Funny + Heartfelt with inside jokes and milestones.</span></p></div>
-      <div><i>🎨</i><p style="margin:0"><b>Style with Cursor Control</b><span>56 customizable patterns, 52 font families, 10 scene transitions, 17 text motions, photo filters, and Undo/Redo on canvas.</span></p></div>
+      <div><i>🎨</i><p style="margin:0"><b>Style with Cursor Control</b><span>56 customizable patterns, 55 font families, 10 scene transitions, 17 text motions, photo filters, and Undo/Redo on canvas.</span></p></div>
       <div><i>🎬</i><p style="margin:0"><b>Animate &amp; Share Anywhere</b><span>Export crisp PNG, MP4/WebM video with music, or dithered GIF—or share in one tap on mobile.</span></p></div>
     </div>
   </div>
@@ -1002,7 +1002,7 @@ We met at the chess club</textarea>
           <div class="tab-pane" data-pane="font" role="tabpanel" hidden>
             <h4>Typography</h4>
             <div class="ty" id="ty"></div>
-            <label for="fontSelect" style="margin:6px 0 6px;font-size:12.5px">All Font Families (52)</label>
+            <label for="fontSelect" style="margin:6px 0 6px;font-size:12.5px">All Font Families (55)</label>
             <input id="fontSearch" class="in" placeholder="Filter fonts (e.g. script, serif, mono)…" style="padding:7px 10px;font-size:12.5px;margin-bottom:6px" aria-label="Filter font families">
             <select id="fontSelect" class="in" style="padding:8px 12px;font-size:13.5px"></select>
 
@@ -1399,7 +1399,7 @@ We met at the chess club</textarea>
               <span id="invBFontPreview">Lora</span>
             </button>
           </div>
-          <input id="invFontSearch" class="in" placeholder="Search 52 fonts (e.g. script, serif, modern)…" style="padding:7px 10px;font-size:12.5px;margin-bottom:8px" aria-label="Search invitation fonts">
+          <input id="invFontSearch" class="in" placeholder="Search 55 fonts (e.g. script, serif, modern)…" style="padding:7px 10px;font-size:12.5px;margin-bottom:8px" aria-label="Search invitation fonts">
           <div class="inv-font-list" id="invFontList" role="listbox" aria-label="Visual font selector"></div>
 
           <h5>All Text Colors</h5>
@@ -3541,7 +3541,7 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     }
     else if (st.mAnim === "blur_in") { animAlpha = enterP; animBlur = (1 - easeOut) * 18; }
     else if (st.mAnim === "typewriter") {
-      const frac = Math.min(1, loopT / (dur * 0.68));
+      const frac = Math.min(1, (loopT * speed) / (dur * 0.68));
       bodyRenderText = texts.body.slice(0, Math.max(1, Math.floor(texts.body.length * frac)));
     }
     else if (st.mAnim === "zoom") animScale = 1 + 0.045 * Math.sin(sTime * 2.4);
@@ -4066,6 +4066,7 @@ async function shareCardOrWish() {
 }
 
 async function exportVideo() {
+  if (exporting) return;
   const status = $("#exportStatus"), btn = $("#dlVideo");
   const cv = $("#cv");
   if (typeof MediaRecorder === "undefined" || !cv || typeof cv.captureStream !== "function") {
@@ -4220,6 +4221,7 @@ function encodeGIF(frames, width, height, delayCs) {
 }
 
 async function exportGIF() {
+  if (exporting) return;
   const status = $("#exportStatus"), btn = $("#dlGif");
   btn.disabled = true; $("#dlVideo").disabled = true;
   status.textContent = "Rendering HD GIF frames…";
@@ -4731,6 +4733,7 @@ function init() {
     if (!pr) return;
     cs.bg = { ...pr.bg }; cs.key = pr.key;
     cs.color = pr.color;
+    cs.textColors = { label: null, title: null, body: null };
     Object.assign(cs.border, pr.border);
     cs.textShadow = pr.shadow; cs.textBackdrop = pr.backdrop;
     selectFont(pr.font, false);
@@ -5998,7 +6001,13 @@ function renderInvitation(hideGuides = false, forPrintBleed = false) {
       c.lineTo(x0 + nt, y0 + h0); c.arc(x0, y0 + h0, nt, 0, -Math.PI * 0.5, true);
       c.lineTo(x0, y0 + nt); c.arc(x0, y0, nt, Math.PI * 0.5, 0, true); c.closePath();
     } else if (layDef.shape === "scallop") {
-      c.roundRect(x0, y0, w0, h0, 36 * uMin);
+      const sr = 18 * uMin, step = sr * 2;
+      c.moveTo(x0, y0);
+      for (let sx = x0; sx < x0 + w0 - sr; sx += step) c.arc(sx + sr, y0, sr, Math.PI, 0, true);
+      for (let sy = y0; sy < y0 + h0 - sr; sy += step) c.arc(x0 + w0, sy + sr, sr, -Math.PI * 0.5, Math.PI * 0.5, true);
+      for (let sx = x0 + w0; sx > x0 + sr; sx -= step) c.arc(sx - sr, y0 + h0, sr, 0, Math.PI, true);
+      for (let sy = y0 + h0; sy > y0 + sr; sy -= step) c.arc(x0, sy - sr, sr, Math.PI * 0.5, -Math.PI * 0.5, true);
+      c.closePath();
     } else {
       c.roundRect(x0, y0, w0, h0, Math.max(8, invSt.border.radius * uMin));
     }
@@ -6052,6 +6061,32 @@ function renderInvitation(hideGuides = false, forPrintBleed = false) {
       c.lineTo(W / 2, ins + 38 * uMin); c.lineTo(W / 2 - 12 * uMin, ins + 26 * uMin); c.closePath(); c.fill();
     } else if (layDef.accent === "mid_rule") {
       c.globalAlpha = 0.35; c.beginPath(); c.moveTo(ins + 40 * uMin, H / 2); c.lineTo(ins + pw - 40 * uMin, H / 2); c.stroke();
+    } else if (layDef.accent === "inner_arch") {
+      c.globalAlpha = 0.55;
+      const gPad = 20 * uMin, ix = ins + gPad, iy = ins + gPad, iw = pw - gPad * 2, ih = ph - gPad * 2, ir = iw / 2;
+      c.beginPath(); c.moveTo(ix, iy + ih); c.lineTo(ix, iy + ir * 0.65);
+      c.arc(ix + iw / 2, iy + ir * 0.65, ir, Math.PI, 0, false);
+      c.lineTo(ix + iw, iy + ih); c.closePath(); c.stroke();
+    } else if (layDef.accent === "top_arch_bar") {
+      c.globalAlpha = 0.22;
+      c.beginPath(); c.arc(W / 2, ins + 78 * uMin, 90 * uMin, Math.PI, 0, false); c.fill();
+      c.globalAlpha = 0.7;
+      c.beginPath(); c.arc(W / 2, ins + 78 * uMin, 90 * uMin, Math.PI, 0, false); c.stroke();
+    } else if (layDef.accent === "top_ribbon") {
+      c.globalAlpha = 0.22;
+      const rw = pw * 0.52, rx0 = W / 2 - rw / 2, ry0 = ins + 18 * uMin, rh = 34 * uMin;
+      c.beginPath(); c.moveTo(rx0, ry0); c.lineTo(rx0 + rw, ry0); c.lineTo(rx0 + rw - 14 * uMin, ry0 + rh / 2);
+      c.lineTo(rx0 + rw, ry0 + rh); c.lineTo(rx0, ry0 + rh); c.lineTo(rx0 + 14 * uMin, ry0 + rh / 2);
+      c.closePath(); c.fill();
+    } else if (layDef.accent === "top_tint") {
+      c.globalAlpha = 0.14; c.fillRect(ins, ins, pw, ph * 0.30);
+    } else if (layDef.accent === "crosshair") {
+      c.globalAlpha = 0.35;
+      const cl = 26 * uMin;
+      [[ins + 24 * uMin, ins + 24 * uMin], [ins + pw - 24 * uMin, ins + 24 * uMin],
+       [ins + 24 * uMin, ins + ph - 24 * uMin], [ins + pw - 24 * uMin, ins + ph - 24 * uMin]].forEach(([cx, cy]) => {
+        c.beginPath(); c.moveTo(cx - cl, cy); c.lineTo(cx + cl, cy); c.moveTo(cx, cy - cl); c.lineTo(cx, cy + cl); c.stroke();
+      });
     }
     c.restore();
   }
@@ -7982,6 +8017,8 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
       if (!fsActiveStudio) return;
       if (fsActiveStudio === "wish") {
         $("#wcFsStatus").textContent = ($("#exportStatus") && $("#exportStatus").textContent) || "";
+        if ($("#wcFsExpVid")) $("#wcFsExpVid").disabled = !!exporting;
+        if ($("#wcFsExpGif")) $("#wcFsExpGif").disabled = !!exporting;
         if (st.fmt === "motion") {
           const dur = st.mDur || 5;
           const t = st.mPlaying ? ((performance.now() - animStart) / 1000) % dur : 0;
